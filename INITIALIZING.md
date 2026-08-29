@@ -1,0 +1,1 @@
+Pripravuje sa kompletný web TatryColor.

@@ -1,0 +1,9 @@
+{
+  "name": "tatrycolor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Moderný web Tatry Color Poprad",
+  "scripts": {
+    "build": "bash scripts/build-static.sh"
+  }
+}

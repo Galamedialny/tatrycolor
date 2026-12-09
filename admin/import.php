@@ -191,9 +191,10 @@ function import_products_batch(int $page, bool $withImages): array
                 if (isset($existing[$url])) {
                     continue;
                 }
-                [$code, , $body] = http_get($url, 40);
-                if ($code !== 200 || $body === '') {
+                $body = fetch_image($url);
+                if ($body === '') {
                     $imgErrors++;
+                    $log[] = "  ✗ fotka sa nedá stiahnuť: " . basename($url);
                     continue;
                 }
                 $tmp = tempnam(sys_get_temp_dir(), 'tci');
@@ -213,6 +214,83 @@ function import_products_batch(int $page, bool $withImages): array
     return ['page' => $page, 'pages' => $totalPages, 'total' => $total, 'log' => $log, 'imgErrors' => $imgErrors];
 }
 
+/** Stiahne obrázok. Pri chybe skúsi https, opakuje pri 429 a nakoniec zmenšenú verziu z WP knižnice médií
+ *  (niektoré originály na starom webe vracajú presmerovanie v slučke, ale ich zmenšeniny fungujú). */
+function fetch_image(string $url): string
+{
+    $url = preg_replace('#^http://#i', 'https://', $url);
+    $try = function (string $u): string {
+        for ($i = 0; $i < 3; $i++) {
+            [$code, $headers, $body] = http_get($u, 40);
+            if ($code === 200 && $body !== '' && strpos((string)($headers['content-type'] ?? 'image/'), 'image/') === 0) {
+                return $body;
+            }
+            if ($code !== 429 && $code < 500) {
+                return '';
+            }
+            sleep(2 + 3 * $i);
+        }
+        return '';
+    };
+    $body = $try($url);
+    if ($body !== '') {
+        return $body;
+    }
+    foreach (media_alternatives($url) as $alt) {
+        $body = $try($alt);
+        if ($body !== '') {
+            return $body;
+        }
+    }
+    return '';
+}
+
+/** Zoznam náhradných URL (zmenšeniny) toho istého súboru z WP REST API, od najväčšej. */
+function media_alternatives(string $url): array
+{
+    $file = basename((string)parse_url($url, PHP_URL_PATH));
+    $stem = preg_replace('/\.[a-z0-9]+$/i', '', $file);
+    $search = preg_replace('/-scaled$/', '', $stem);
+    try {
+        [$items] = wp_api('/wp/v2/media', ['search' => $search, 'per_page' => 20]);
+    } catch (Throwable $e) {
+        return [];
+    }
+    $want = preg_replace('#^https?://#i', '', $url);
+    $prefer = ['2048x2048' => 1, '1536x1536' => 2, 'large' => 3, 'medium_large' => 4, 'medium' => 5];
+    $out = [];
+    foreach ((array)$items as $m) {
+        $src = preg_replace('#^https?://#i', '', (string)($m['source_url'] ?? ''));
+        if ($src !== $want && basename($src) !== $file) {
+            continue;
+        }
+        $sizes = (array)($m['media_details']['sizes'] ?? []);
+        uksort($sizes, function ($a, $b) use ($sizes, $prefer) {
+            $pa = $prefer[$a] ?? 9;
+            $pb = $prefer[$b] ?? 9;
+            return $pa !== $pb ? $pa <=> $pb : ((int)($sizes[$b]['width'] ?? 0) <=> (int)($sizes[$a]['width'] ?? 0));
+        });
+        foreach ($sizes as $name => $sz) {
+            $u = preg_replace('#^http://#i', 'https://', (string)($sz['source_url'] ?? ''));
+            if ($u !== '' && $name !== 'full' && basename($u) !== $file && !in_array($u, $out, true)) {
+                $out[] = $u;
+            }
+        }
+    }
+    return array_slice($out, 0, 4);
+}
+
+function import_counts(): array
+{
+    $q = function ($sql) { return (int)db()->query($sql)->fetchColumn(); };
+    return [
+        'products' => $q('SELECT COUNT(*) FROM tc_products'),
+        'categories' => $q('SELECT COUNT(*) FROM tc_categories'),
+        'images' => $q('SELECT COUNT(*) FROM tc_product_images'),
+        'noimg' => $q('SELECT COUNT(*) FROM tc_products p WHERE NOT EXISTS (SELECT 1 FROM tc_product_images i WHERE i.product_id = p.id)'),
+    ];
+}
+
 // ---- AJAX ----
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['step'])) {
     csrf_check();
@@ -220,7 +298,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['step'])) {
     @set_time_limit(120);
     try {
         db_install();
-        if ($_POST['step'] === 'categories') {
+        if ($_POST['step'] === 'counts') {
+            echo json_encode(['ok' => true] + import_counts());
+        } elseif ($_POST['step'] === 'categories') {
             echo json_encode(['ok' => true, 'categories' => import_categories()]);
         } else {
             $res = import_products_batch(max(1, (int)$_POST['page']), ($_POST['images'] ?? '1') === '1');
@@ -234,11 +314,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['step'])) {
     exit;
 }
 
-$counts = [
-    'products' => (int)db()->query('SELECT COUNT(*) FROM tc_products')->fetchColumn(),
-    'categories' => (int)db()->query('SELECT COUNT(*) FROM tc_categories')->fetchColumn(),
-    'images' => (int)db()->query('SELECT COUNT(*) FROM tc_product_images')->fetchColumn(),
-];
+$counts = import_counts();
 admin_header('Import', 'import');
 ?>
 <div class="head-row"><h1>Import zo starého katalógu</h1></div>
@@ -246,7 +322,7 @@ admin_header('Import', 'import');
   <p>Načíta všetky kategórie, podkategórie, produkty, popisy, ceny a fotky z <strong><?= e(import_source()) ?></strong>.
   Import môžete spustiť aj viackrát. Existujúce produkty sa len aktualizujú a fotky sa nesťahujú znova.
   Produkty, ktoré ste už upravili v admine, sa neprepíšu.</p>
-  <p class="muted">Teraz v databáze: <?= $counts['products'] ?> produktov, <?= $counts['categories'] ?> kategórií, <?= $counts['images'] ?> fotiek.
+  <p class="muted">Teraz v databáze: <span id="counts"><?= $counts['products'] ?> produktov, <?= $counts['categories'] ?> kategórií, <?= $counts['images'] ?> fotiek, bez fotky <?= $counts['noimg'] ?></span>.
   <?php if ($last = setting_get('import_last')): ?>Posledný import: <?= e($last) ?>.<?php endif; ?></p>
   <label class="check"><input type="checkbox" id="withImages" checked> Sťahovať aj fotky (trvá dlhšie, cca 15–30 minút)</label>
   <p><button class="btn primary" id="start">Spustiť import</button> <button class="btn" id="stop" disabled>Pozastaviť</button></p>
@@ -283,6 +359,7 @@ $('start').onclick = async () => {
     } while (running && page <= pages);
     if (page > pages) { localStorage.removeItem('tcImportPage'); $('status').textContent = 'Hotovo ✓ Import dokončený.' + (imgErr ? ` Nepodarené fotky: ${imgErr} (spustite import znova, doplní ich).` : ''); }
     else { $('status').textContent += ' · pozastavené, ďalšie spustenie pokračuje od dávky ' + page; }
+    try { const c = await call({step:'counts'}); $('counts').textContent = `${c.products} produktov, ${c.categories} kategórií, ${c.images} fotiek, bez fotky ${c.noimg}`; } catch (e) {}
   } catch (e) { $('status').textContent = 'Chyba: ' + e.message + ' – spustite znova, pokračuje sa od dávky ' + page + '.'; }
   running = false; $('start').disabled = false; $('stop').disabled = true;
 };

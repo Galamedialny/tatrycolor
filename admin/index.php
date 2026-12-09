@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/_boot.php';
+require_once __DIR__ . '/../includes/analytics.php';
 require_login();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -68,6 +69,15 @@ foreach (db()->query('SELECT pc.product_id, c.name FROM tc_product_categories pc
 $tree = category_tree();
 $qs = fn(array $over) => '?' . http_build_query(array_merge(['q' => $q, 'cat' => $cat ?: null, 'status' => $status ?: null, 'page' => $page], $over));
 
+$gaViews = null;
+if (ga4_configured()) {
+    try {
+        $gaViews = ga4_product_views(28);
+    } catch (Throwable $e) {
+        $gaViews = null;
+    }
+}
+
 admin_header('Produkty', 'products');
 ?>
 <div class="head-row">
@@ -95,7 +105,7 @@ admin_header('Produkty', 'products');
 <form method="post" id="bulk">
 <?= csrf_field() ?>
 <table class="list">
-  <thead><tr><th><input type="checkbox" onclick="document.querySelectorAll('.pick').forEach(c=>c.checked=this.checked)"></th><th></th><th>Názov</th><th>Kategórie</th><th>Cena</th><th>Stav</th></tr></thead>
+  <thead><tr><th><input type="checkbox" onclick="document.querySelectorAll('.pick').forEach(c=>c.checked=this.checked)"></th><th></th><th>Názov</th><th>Kategórie</th><th>Cena</th><?php if ($gaViews !== null): ?><th class="num" title="Zobrazenia za posledných 28 dní (Google Analytics)">Zobrazenia 28 d</th><?php endif; ?><th>Stav</th></tr></thead>
   <tbody>
   <?php foreach ($rows as $r): $img = product_main_image($r); ?>
     <tr>
@@ -104,10 +114,11 @@ admin_header('Produkty', 'products');
       <td><a href="/admin/product.php?id=<?= $r['id'] ?>"><strong><?= e($r['name']) ?></strong></a></td>
       <td class="muted small"><?= e(implode(', ', $catNames[(int)$r['id']] ?? [])) ?></td>
       <td><?= price_html($r) ?></td>
+      <?php if ($gaViews !== null): ?><td class="num"><?= fmt_num($gaViews[$r['slug']]['views'] ?? 0) ?></td><?php endif; ?>
       <td><?= $r['active'] ? '<span class="tag ok">Zobrazený</span>' : '<span class="tag off">Skrytý</span>' ?></td>
     </tr>
   <?php endforeach; ?>
-  <?php if (!$rows): ?><tr><td colspan="6" class="muted">Žiadne produkty. <?php if (!$total && !$q && !$cat): ?><a href="/admin/import.php">Spustite import</a>.<?php endif; ?></td></tr><?php endif; ?>
+  <?php if (!$rows): ?><tr><td colspan="<?= $gaViews !== null ? 7 : 6 ?>" class="muted">Žiadne produkty. <?php if (!$total && !$q && !$cat): ?><a href="/admin/import.php">Spustite import</a>.<?php endif; ?></td></tr><?php endif; ?>
   </tbody>
 </table>
 <div class="bulk-row">

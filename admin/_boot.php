@@ -75,6 +75,7 @@ function admin_header(string $title, string $active = ''): void
     $nav = [
         'products' => ['/admin/', 'Produkty'],
         'categories' => ['/admin/categories.php', 'Kategórie'],
+        'stats' => ['/admin/stats.php', 'Štatistiky'],
         'import' => ['/admin/import.php', 'Import'],
         'account' => ['/admin/account.php', 'Účet'],
     ];

@@ -74,12 +74,12 @@ function site_head(string $title, string $description = '', string $canonical = 
 <link rel="icon" href="/ico/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=5">
+<link rel="stylesheet" href="/assets/css/site.css?v=6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"PaintStore","name":"Tatry Color","image":"https://www.tatrycolor.com/assets/images/logo-current.jpg","address":{"@type":"PostalAddress","streetAddress":"Hraničná 4715","postalCode":"058 01","addressLocality":"Poprad","addressCountry":"SK"},"telephone":"<?= SITE_PHONE ?>","email":"<?= SITE_EMAIL ?>","url":"https://www.tatrycolor.com/"}</script>
 </head>
 <body class="<?= e($bodyClass) ?>">
 <div class="topbar"><div class="container topbar-in">
-  <div class="tb-social"><a href="<?= SITE_FACEBOOK ?>" target="_blank" rel="noopener" aria-label="Facebook"><?= icon('fb') ?></a><a href="<?= SITE_INSTAGRAM ?>" target="_blank" rel="noopener" aria-label="Instagram"><?= icon('ig') ?></a><a href="https://wa.me/<?= SITE_WHATSAPP ?>" target="_blank" rel="noopener" aria-label="WhatsApp"><?= icon('wa') ?></a></div>
+  <div class="tb-social"><a href="<?= SITE_FACEBOOK ?>" target="_blank" rel="noopener" aria-label="Facebook"><?= icon('fb') ?></a><a href="<?= SITE_INSTAGRAM ?>" target="_blank" rel="noopener" aria-label="Instagram"><?= icon('ig') ?></a></div>
   <div class="tb-info"><span><?= icon('pin') ?> <?= SITE_ADDRESS ?></span><a href="tel:<?= SITE_PHONE_TEL ?>"><?= icon('phone') ?> <?= SITE_PHONE ?></a><a href="mailto:<?= SITE_EMAIL ?>"><?= icon('mail') ?> <?= SITE_EMAIL ?></a></div>
 </div></div>
 <header class="header">
@@ -141,13 +141,13 @@ function site_foot(): void
 </main>
 <section class="cta-band"><div class="container cta-in">
   <div><h2>Potrebujete poradiť alebo namiešať farbu?</h2><p>Zavolajte nám alebo sa zastavte v predajni. Odtieň vám namiešame na počkanie.</p></div>
-  <div class="cta-btns"><a class="btn btn-amber" href="tel:<?= SITE_PHONE_TEL ?>"><?= icon('phone') ?> <?= SITE_PHONE ?></a><a class="btn btn-ghost" href="https://wa.me/<?= SITE_WHATSAPP ?>" target="_blank" rel="noopener"><?= icon('wa') ?> WhatsApp</a></div>
+  <div class="cta-btns"><a class="btn btn-amber" href="tel:<?= SITE_PHONE_TEL ?>"><?= icon('phone') ?> Zavolajte nám</a></div>
 </div></section>
 <footer class="footer">
   <div class="container footer-in">
     <div class="f-col f-brand"><a class="logo" href="/"><img src="/assets/images/logo-tc-white.png" alt="Tatry Color" width="194" height="90"></a>
       <p>Predajňa farieb, lakov a autolakov v Poprade od roku 2006. Miešanie tisícov odtieňov na počkanie, náradie, stavebná chémia a pracovné odevy pod jednou strechou.</p>
-      <div class="f-social"><a href="<?= SITE_FACEBOOK ?>" target="_blank" rel="noopener" aria-label="Facebook"><?= icon('fb') ?></a><a href="<?= SITE_INSTAGRAM ?>" target="_blank" rel="noopener" aria-label="Instagram"><?= icon('ig') ?></a><a href="https://wa.me/<?= SITE_WHATSAPP ?>" target="_blank" rel="noopener" aria-label="WhatsApp"><?= icon('wa') ?></a></div></div>
+      <div class="f-social"><a href="<?= SITE_FACEBOOK ?>" target="_blank" rel="noopener" aria-label="Facebook"><?= icon('fb') ?></a><a href="<?= SITE_INSTAGRAM ?>" target="_blank" rel="noopener" aria-label="Instagram"><?= icon('ig') ?></a></div></div>
     <div class="f-col"><h3>Sortiment</h3><?php foreach ($cats as $c): ?><a href="/katalog/<?= e($c['slug']) ?>"><?= e($c['name']) ?></a><?php endforeach; ?><a href="/katalog"><b>Celý katalóg →</b></a></div>
     <div class="f-col"><h3>Informácie</h3><a href="/onas">O nás</a><a href="/akcie">Akcie a zľavy</a><a href="/maliarske_prace">Maliarske práce</a><a href="/zateplovacie_prace">Zatepľovacie systémy</a><a href="/striekaca_pistol">Prenájom striekacej pištole</a><a href="https://www.plosinypopradtatry.sk/" target="_blank" rel="noopener">Prenájom plošín</a><a href="https://www.leseniepoprad.sk/" target="_blank" rel="noopener">Prenájom lešenia</a><a href="https://www.pracovneodevypoprad.sk/" target="_blank" rel="noopener">Pracovné odevy Poprad</a><a href="/galeria">Galéria</a><a href="/faq">Časté otázky</a></div>
     <div class="f-col"><h3>Kontakt</h3>

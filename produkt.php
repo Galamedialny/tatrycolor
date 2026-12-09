@@ -78,8 +78,7 @@ if ($finalPrice !== null) {
       <div class="pd-buy">
         <p><?= icon('pin') ?> <span>Produkt kúpite v našej predajni na adrese <b><?= SITE_ADDRESS ?></b>. Radi vám ho odložíme.</span></p>
         <div class="btns">
-          <a class="btn btn-amber" href="tel:<?= SITE_PHONE_TEL ?>"><?= icon('phone') ?> Zavolať</a>
-          <a class="btn btn-navy" target="_blank" rel="noopener" href="https://wa.me/<?= SITE_WHATSAPP ?>?text=<?= rawurlencode('Dobrý deň, mám záujem o produkt: ' . $p['name']) ?>"><?= icon('wa') ?> Opýtať sa</a>
+          <a class="btn btn-amber" href="tel:<?= SITE_PHONE_TEL ?>"><?= icon('phone') ?> Zavolajte nám</a>
           <a class="btn btn-line" href="mailto:<?= SITE_EMAIL ?>?subject=<?= rawurlencode('Dopyt: ' . $p['name']) ?>"><?= icon('mail') ?> E-mail</a>
         </div>
       </div>

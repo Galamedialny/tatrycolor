@@ -91,8 +91,7 @@ page_banner($pg['title'], [$pg['title'] => ''], $pg['image'], $pg['sub'] ?? '');
       <p><?= icon('mail') ?> <a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a></p>
       <p><?= icon('pin') ?> <?= SITE_ADDRESS ?></p>
       <?php foreach (SITE_HOURS as $h): ?><p><?= icon('clock') ?> <span><b><?= e($h[0]) ?></b><br><?= e($h[1]) ?><br><?= e($h[2]) ?></span></p><?php endforeach; ?>
-      <a class="btn btn-amber" href="tel:<?= SITE_PHONE_TEL ?>">Zavolať</a>
-      <a class="btn btn-line" href="https://wa.me/<?= SITE_WHATSAPP ?>" target="_blank" rel="noopener">Napísať na WhatsApp</a>
+      <a class="btn btn-amber" href="tel:<?= SITE_PHONE_TEL ?>">Zavolajte nám</a>
     </aside>
   </div>
 <?php endif; ?>

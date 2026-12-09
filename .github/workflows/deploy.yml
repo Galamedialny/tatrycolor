@@ -77,6 +77,30 @@ jobs:
           server-dir: ${{ secrets.FTP_DIR || './' }}_tc_check/
           state-name: .ftp-check-state.json
 
+      - name: Záloha starého webu pred nasadením na ostro
+        if: github.event.inputs.mode == 'full' && github.event.inputs.target == 'ostry'
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR || './' }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+          mkdir -p backup
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "set ftp:ssl-allow no; set net:max-retries 3; set net:timeout 30; mirror --parallel=4 --exclude-glob novy/ --exclude-glob media/ --exclude-glob _deploytest/ --exclude-glob _tc_check/ $FTP_DIR backup/; bye"
+          n=$(find backup -type f | wc -l); echo "Zálohovaných súborov: $n"; du -sh backup
+          if [ "$n" -lt 5 ]; then echo "Záloha je podozrivo malá, nasadenie zastavené"; exit 1; fi
+          rm -f backup/includes/config.php
+
+      - name: Uloženie zálohy
+        if: github.event.inputs.mode == 'full' && github.event.inputs.target == 'ostry'
+        uses: actions/upload-artifact@v4
+        with:
+          name: zaloha-stareho-webu-${{ github.run_id }}
+          path: backup/
+          retention-days: 90
+          include-hidden-files: true
+
       - name: Nahratie cez FTP
         if: github.event.inputs.mode == 'full'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -102,3 +126,4 @@ jobs:
             includes/config.sample.php
             tools/**
             _check/**
+            backup/**

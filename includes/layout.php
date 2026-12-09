@@ -10,8 +10,7 @@ const SITE_WHATSAPP = '421917346805';
 const SITE_EMAIL = 'info@tatrycolor.com';
 const SITE_ADDRESS = 'Hraničná 4715, 058 01 Poprad';
 const SITE_HOURS = [
-    ['Apríl – Október', 'Po – Pi 7:00 – 16:30', 'So 8:00 – 12:00'],
-    ['November – Marec', 'Po – Pi 7:00 – 16:00', 'So 8:00 – 12:00'],
+    ['Otváracie hodiny', 'Po – Pi 7:00 – 17:00', 'So 8:00 – 12:00'],
 ];
 const SITE_FACEBOOK = 'https://www.facebook.com/pracovneodevypp';
 const SITE_INSTAGRAM = 'https://www.instagram.com/tatrycolor_poprad/';

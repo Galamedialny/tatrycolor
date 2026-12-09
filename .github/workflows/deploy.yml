@@ -79,6 +79,7 @@ jobs:
 
       - name: Záloha starého webu pred nasadením na ostro
         if: github.event.inputs.mode == 'full' && github.event.inputs.target == 'ostry'
+        timeout-minutes: 25
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
@@ -87,7 +88,10 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
           mkdir -p backup
-          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "set ftp:ssl-allow no; set net:max-retries 3; set net:timeout 30; mirror --parallel=4 --exclude-glob novy/ --exclude-glob media/ --exclude-glob _deploytest/ --exclude-glob _tc_check/ $FTP_DIR backup/; bye"
+          SET="set ftp:ssl-allow no; set ftp:passive-mode on; set ftp:prefer-epsv no; set net:max-retries 2; set net:timeout 20; set net:reconnect-interval-base 5"
+          echo "Obsah priečinka na serveri:"
+          timeout 120 lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "$SET; cls -1 --size $FTP_DIR; bye"
+          timeout 1200 lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "$SET; mirror -v --parallel=4 --exclude-glob novy/ --exclude-glob media/ --exclude-glob _deploytest/ --exclude-glob _tc_check/ $FTP_DIR backup/; bye"
           n=$(find backup -type f | wc -l); echo "Zálohovaných súborov: $n"; du -sh backup
           if [ "$n" -lt 5 ]; then echo "Záloha je podozrivo malá, nasadenie zastavené"; exit 1; fi
           rm -f backup/includes/config.php

@@ -1,0 +1,125 @@
+<?php
+declare(strict_types=1);
+require __DIR__ . '/includes/layout.php';
+
+$ready = false;
+$tiles = [];
+$featured = [];
+$saleCount = 0;
+try {
+    if (db_installed()) {
+        $ready = true;
+        $rand = db_driver() === 'sqlite' ? 'RANDOM()' : 'RAND()';
+        // hlavné kategórie + obrázok produktu z nich
+        $imgSt = db()->prepare("SELECT i.path FROM tc_product_images i JOIN tc_product_categories pc ON pc.product_id = i.product_id JOIN tc_products p ON p.id = i.product_id AND p.active = 1
+            WHERE pc.category_id IN (SELECT id FROM tc_categories WHERE id = ? OR parent_id = ?) ORDER BY i.sort_order, i.product_id LIMIT 1");
+        foreach (nav_categories() as $c) {
+            $imgSt->execute([$c['id'], $c['id']]);
+            $path = $imgSt->fetchColumn();
+            $count = (int)$c['total'];
+            $tiles[] = $c + ['img' => $path ? TC_MEDIA_URL . '/' . $path : null, 'count' => $count];
+        }
+        $saleCount = (int)db()->query('SELECT COUNT(*) FROM tc_products WHERE active = 1 AND sale_price IS NOT NULL')->fetchColumn();
+        $featured = db()->query("SELECT p.* FROM tc_products p WHERE p.active = 1 AND EXISTS (SELECT 1 FROM tc_product_images i WHERE i.product_id = p.id)
+            ORDER BY (p.sale_price IS NOT NULL) DESC, $rand LIMIT 8")->fetchAll();
+    }
+} catch (Throwable $e) {
+    $ready = false;
+}
+
+$slides = [
+    ['/assets/images/art/slider01.jpg', 'Farby • laky • Poprad', 'Všetko pre <em>farby a laky</em> pod jednou strechou', 'Interiérové a fasádne farby, laky, lazúry, autolaky, náradie a pracovné odevy. Odborne poradíme a odtieň namiešame na počkanie.', ['Do katalógu', '/katalog'], ['Kontakt', '/kontakt']],
+    ['/assets/images/art/slider03.jpg', 'Miešanie na počkanie', 'Až <em>14 000 odtieňov</em> DULUX a CAPAROL', 'Interiérové aj fasádne farby a omietky vám namiešame presne podľa vzorkovníka. Autolaky Lesonal miešame a plníme aj do sprejov.', ['Interiérové farby', '/katalog/interierove-farby'], ['Autolaky', '/katalog/autolaky-a-doplnky']],
+    ['/assets/images/art/slider05.jpg', 'Zľavy Zima 2026', 'Aktuálne <em>akcie a zľavy</em>', 'Pozrite si zimný akciový leták a produkty v akcii priamo v katalógu.', ['Pozrieť akcie', '/akcie'], ['Prenájom plošín', 'https://www.plosinypopradtatry.sk/']],
+];
+
+site_head('Tatry Color Poprad', 'Farby, laky, autolaky a miešanie farieb v Poprade. Katalóg viac ako 1500 produktov – farby, náradie, stavebná chémia a pracovné odevy.', '/', 'home');
+?>
+<section class="hero" aria-label="Novinky">
+  <?php foreach ($slides as $i => $s): ?>
+  <div class="slide<?= $i === 0 ? ' on' : '' ?>" style="background-image:url('<?= e($s[0]) ?>')"><div class="container"><div class="slide-txt">
+    <span class="kick"><?= e($s[1]) ?></span>
+    <?= $i === 0 ? '<h1>' . $s[2] . '</h1>' : '<h2>' . $s[2] . '</h2>' ?>
+    <p><?= e($s[3]) ?></p>
+    <a class="btn btn-amber" href="<?= e($s[4][1]) ?>"><?= e($s[4][0]) ?></a>
+    <a class="btn btn-ghost" href="<?= e($s[5][1]) ?>"<?= strpos($s[5][1], 'http') === 0 ? ' target="_blank" rel="noopener"' : '' ?>><?= e($s[5][0]) ?></a>
+  </div></div></div>
+  <?php endforeach; ?>
+  <button class="hero-arr l" aria-label="Predošlý"><?= icon('left') ?></button><button class="hero-arr r" aria-label="Ďalší"><?= icon('right') ?></button>
+  <div class="hero-dots"><?php foreach ($slides as $i => $s): ?><button class="<?= $i === 0 ? 'on' : '' ?>" aria-label="Snímka <?= $i + 1 ?>"></button><?php endforeach; ?></div>
+</section>
+
+<div class="container"><div class="usp">
+  <div><?= icon('drop') ?><span><b>14 000 odtieňov</b><small>miešanie farieb a autolakov na počkanie</small></span></div>
+  <div><?= icon('award') ?><span><b>Od roku 2006</b><small>najväčší predajca farieb pod Tatrami</small></span></div>
+  <div><?= icon('chat') ?><span><b>Odborné poradenstvo</b><small>poradíme s výberom aj aplikáciou</small></span></div>
+  <div><?= icon('truck') ?><span><b>Prenájom techniky</b><small>plošiny, lešenie, striekacie zariadenia</small></span></div>
+</div></div>
+
+<?php if ($tiles): ?>
+<section class="sec"><div class="container">
+  <div class="sec-head"><div><h2>Sortiment</h2><p>Vyberte si z <?= array_sum(array_column($tiles, 'count')) ?> produktov v <?= count($tiles) ?> kategóriách.</p></div><a class="btn btn-line" href="/katalog">Celý katalóg</a></div>
+  <div class="cats">
+    <?php foreach (array_slice($tiles, 0, 12) as $t): ?>
+      <a class="ctile" href="/katalog/<?= e($t['slug']) ?>"><span class="ctile-img"><?php if ($t['img']): ?><img src="<?= e($t['img']) ?>" alt="<?= e($t['name']) ?>" loading="lazy"><?php else: ?><?= icon('drop') ?><?php endif; ?></span>
+      <span class="ctile-b"><b><?= e($t['name']) ?></b><small><?= $t['count'] ?> produktov</small></span></a>
+    <?php endforeach; ?>
+  </div>
+  <?php if (count($tiles) > 12): ?><p style="text-align:center;margin-top:26px"><a class="btn btn-amber" href="/katalog">Zobraziť všetkých <?= count($tiles) ?> kategórií</a></p><?php endif; ?>
+</div></section>
+<?php endif; ?>
+
+<?php if ($featured): ?>
+<section class="sec soft"><div class="container">
+  <div class="sec-head"><div><h2><?= $saleCount ? 'Produkty v akcii' : 'Vybrané produkty' ?></h2><p>Ceny sú s DPH. Produkty kúpite v našej predajni v Poprade.</p></div><a class="btn btn-line" href="/katalog<?= $saleCount ? '?akcia=1' : '' ?>">Zobraziť viac</a></div>
+  <div class="pgrid"><?php foreach ($featured as $p) { echo product_card($p); } ?></div>
+</div></section>
+<?php endif; ?>
+
+<section class="sec"><div class="container promo">
+  <a class="promo-card" href="/akcie" style="background-image:url('/assets/images/akcie/a1.jpg')"><span class="tag">Zima 2026</span><div><h3>Zľavy v Tatry Colore</h3><p>Aktuálny akciový leták na farby, laky a príslušenstvo.</p><span class="btn btn-amber">Pozrieť akcie</span></div></a>
+  <a class="promo-card" href="https://www.facebook.com/sanmarcopoprad" target="_blank" rel="noopener" style="background-image:url('/assets/images/art/slider06.jpg')"><span class="tag">Novinka</span><div><h3>Showroom San Marco</h3><p>Otvorili sme nový showroom dekoratívnych omietok San Marco v Poprade.</p><span class="btn btn-amber">Viac na Facebooku</span></div></a>
+</div></section>
+
+<section class="sec soft"><div class="container">
+  <div class="sec-head center"><h2>Naše služby</h2><p>Okrem predaja vám pomôžeme aj s realizáciou.</p></div>
+  <div class="services">
+    <div class="svc"><img src="/assets/images/art/maliarske2.jpg" alt="Maliarske práce" loading="lazy"><h3>Maliarske práce</h3><p>Maľovanie a striekanie AIRLESS – novostavby, domy, byty aj haly.</p><a class="more" href="/maliarske_prace">Viac informácií</a></div>
+    <div class="svc"><img src="/assets/images/art/zateplovacie2.jpg" alt="Zatepľovacie systémy" loading="lazy"><h3>Zatepľovacie systémy</h3><p>Zateplenie a fasády s materiálmi JUB, Mapei, Cemix a Baumit.</p><a class="more" href="/zateplovacie_prace">Viac informácií</a></div>
+    <div class="svc"><img src="/assets/images/striekacia_pistol/pistol2.jpg" alt="Prenájom techniky" loading="lazy"><h3>Prenájom techniky</h3><p>Plošiny od 100 € / deň, lešenie od 0,10 € / deň a Airless striekacie zariadenie Wagner.</p><a class="more" href="/sluzby">Viac informácií</a></div>
+  </div>
+</div></section>
+
+<section class="parallax" style="background-image:url('/assets/images/art/slider04.jpg')"><div class="container">
+  <h2>Namiešame vám presný odtieň na počkanie</h2>
+  <p>Interiérové a fasádne farby DULUX a CAPAROL, autolaky Lesonal aj polyuretánové farby 2v1. Prineste vzorku a my sa postaráme o zvyšok.</p>
+  <a class="btn btn-amber" href="/kontakt">Kde nás nájdete</a>
+</div></section>
+
+<section class="sec"><div class="container">
+  <div class="sec-head"><h2>Novinky</h2></div>
+  <div class="news">
+    <a href="/katalog/natery-na-kov"><?= icon('drop') ?><b>Polyuretánové farby 2v1</b><span>Miešame polyuretánové farby (základ aj vrch) na počkanie.</span></a>
+    <a href="https://www.plosinypopradtatry.sk/" target="_blank" rel="noopener"><?= icon('truck') ?><b>Prenájom plošín</b><span>Pracovné plošiny od 100 € / deň vrátane zaškolenia.</span></a>
+    <a href="https://www.leseniepoprad.sk/" target="_blank" rel="noopener"><?= icon('grid') ?><b>Prenájom lešenia</b><span>Lešenie od 0,10 € / deň pre menšie aj veľké stavby.</span></a>
+    <a href="https://www.pracovneodevypoprad.sk/" target="_blank" rel="noopener"><?= icon('tag') ?><b>Pracovné odevy</b><span>Rukavice, obuv, prilby, reflexné a ochranné odevy.</span></a>
+  </div>
+</div></section>
+
+<section class="sec soft"><div class="container">
+  <div class="sec-head center"><h2>Naši partneri</h2><p>Predávame len overené značky.</p></div>
+  <div class="brands"><div><img src="/assets/images/partneri/p1.jpg" alt="Dulux" loading="lazy"></div><div><img src="/assets/images/partneri/p2.jpg" alt="Caparol" loading="lazy"></div><div><img src="/assets/images/partneri/p3.jpg" alt="Xyladecor" loading="lazy"></div><div><img src="/assets/images/partneri/p4.jpg" alt="Osmo" loading="lazy"></div></div>
+  <p class="brand-more">a ďalej Graco · Luxol · Hammerite · Kana · San Marco · Soudal · Lesonal · JUB · Baumit</p>
+</div></section>
+
+<section class="sec"><div class="container visit">
+  <div class="visit-card"><h2>Navštívte nás</h2>
+    <p><?= icon('pin') ?> <?= SITE_ADDRESS ?></p>
+    <p><?= icon('phone') ?> <a href="tel:<?= SITE_PHONE_TEL ?>"><?= SITE_PHONE ?></a></p>
+    <p><?= icon('mail') ?> <a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a></p>
+    <?php foreach (SITE_HOURS as $h): ?><p><?= icon('clock') ?> <span><b><?= e($h[0]) ?>:</b> <?= e($h[1]) ?>, <?= e($h[2]) ?></span></p><?php endforeach; ?>
+    <p style="margin-top:20px"><a class="btn btn-amber" href="https://www.google.com/maps/dir/?api=1&destination=Hrani%C4%8Dn%C3%A1+4715+Poprad" target="_blank" rel="noopener">Navigovať</a></p>
+  </div>
+  <iframe class="map" src="https://www.google.com/maps?q=Hrani%C4%8Dn%C3%A1%204715%20Poprad&output=embed" loading="lazy" title="Mapa – Tatry Color"></iframe>
+</div></section>
+<?php site_foot();

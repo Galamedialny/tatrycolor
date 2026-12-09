@@ -11,10 +11,12 @@ on:
         default: "check"
         type: choice
         options: [check, full]
-      server_dir:
-        description: "Priečinok na FTP (napr. ./ alebo ./novy/). Prázdne = hodnota zo secret FTP_DIR alebo ./"
-        required: false
-        default: ""
+      target:
+        description: "Kam nahrať: novy = skúšobná verzia na tatrycolor.com/novy, ostry = nahradí hlavný web"
+        required: true
+        default: "novy"
+        type: choice
+        options: [novy, ostry]
 
 concurrency:
   group: deploy-exohosting
@@ -35,6 +37,7 @@ jobs:
           DB_NAME: ${{ secrets.DB_NAME }}
           DB_USER: ${{ secrets.DB_USER }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          BASE_URL: ${{ github.event.inputs.target == 'novy' && '/novy' || '' }}
         run: |
           for v in DB_HOST DB_NAME DB_USER DB_PASSWORD; do
             if [ -z "${!v}" ]; then echo "Chýba secret $v"; exit 1; fi
@@ -45,9 +48,16 @@ jobs:
               "db_user" => getenv("DB_USER"),
               "db_pass" => getenv("DB_PASSWORD"),
               "import_source" => "https://produkty.tatrycolor.com",
+              "base_url" => getenv("BASE_URL"),
             ];
             file_put_contents("includes/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");
           '
+
+      - name: Nastavenie ciest pre skúšobnú verziu
+        if: github.event.inputs.target == 'novy'
+        run: |
+          sed -i 's#^RewriteBase /$#RewriteBase /novy/#; s#^ErrorDocument 404 /page.php#ErrorDocument 404 /novy/page.php#' .htaccess
+          grep -n 'RewriteBase\|ErrorDocument' .htaccess
 
       - name: Príprava kontroly servera
         if: github.event.inputs.mode == 'check'
@@ -74,7 +84,7 @@ jobs:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ github.event.inputs.server_dir || secrets.FTP_DIR || './' }}
+          server-dir: ${{ secrets.FTP_DIR || './' }}${{ github.event.inputs.target == 'novy' && 'novy/' || '' }}
           exclude: |
             **/.git*
             **/.git*/**
@@ -83,7 +93,7 @@ jobs:
             scripts/**
             vendor/**
             node_modules/**
-            media/produkty/**
+            media/**
             README.md
             package.json
             package-lock.json

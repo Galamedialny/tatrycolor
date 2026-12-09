@@ -37,7 +37,7 @@ function http_get(string $url, int $timeout = 30): array
     }
     $headers = [];
     foreach (explode("\r\n", substr($raw, 0, $hsize)) as $line) {
-        if (str_contains($line, ':')) {
+        if (strpos($line, ':') !== false) {
             [$k, $v] = explode(':', $line, 2);
             $headers[strtolower(trim($k))] = trim($v);
         }
@@ -104,23 +104,29 @@ function parse_wp_product(string $html): array
     $doc->loadHTML('<?xml encoding="utf-8"?><div>' . $html . '</div>', LIBXML_NOERROR | LIBXML_NOWARNING);
     libxml_clear_errors();
     $xp = new DOMXPath($doc);
-    $cls = fn(string $c) => "contains(concat(' ', normalize-space(@class), ' '), ' $c ')";
+    $cls = function (string $c): string {
+        return "contains(concat(' ', normalize-space(@class), ' '), ' " . $c . " ')";
+    };
+    $text = function (string $query) use ($xp): string {
+        $n = $xp->query($query)->item(0);
+        return $n ? trim((string)$n->textContent) : '';
+    };
 
-    $title = trim((string)($xp->query("//*[{$cls('ewd-upcp-single-product-title')}]")->item(0)?->textContent ?? ''));
-    $price = trim((string)($xp->query("//*[{$cls('ewd-upcp-single-product-price')}]/span[not({$cls('ewd-upcp-product-sale-price')})]")->item(0)?->textContent ?? ''));
-    $sale = trim((string)($xp->query("//*[{$cls('ewd-upcp-product-sale-price')}]")->item(0)?->textContent ?? ''));
+    $title = $text('//*[' . $cls('ewd-upcp-single-product-title') . ']');
+    $price = $text('//*[' . $cls('ewd-upcp-single-product-price') . ']/span[not(' . $cls('ewd-upcp-product-sale-price') . ')]');
+    $sale = $text('//*[' . $cls('ewd-upcp-product-sale-price') . ']');
 
     $images = [];
-    foreach ($xp->query("//a[{$cls('ewd-upcp-thumbnail-anchor')}]") as $a) {
+    foreach ($xp->query('//a[' . $cls('ewd-upcp-thumbnail-anchor') . ']') as $a) {
         $images[] = $a->getAttribute('href');
     }
-    foreach ($xp->query("//*[{$cls('ewd-upcp-single-product-main-image')}]//img | //*[{$cls('ewd-upcp-single-product-images-div')}]//img") as $img) {
+    foreach ($xp->query('//*[' . $cls('ewd-upcp-single-product-main-image') . ']//img | //*[' . $cls('ewd-upcp-single-product-images-div') . ']//img') as $img) {
         $images[] = $img->getAttribute('src');
     }
     $images = array_values(array_unique(array_filter($images, fn($u) => preg_match('~^https?://~', $u))));
 
     $desc = '';
-    $d = $xp->query("//*[{$cls('ewd-upcp-single-product-description')}]")->item(0);
+    $d = $xp->query('//*[' . $cls('ewd-upcp-single-product-description') . ']')->item(0);
     if ($d) {
         foreach ($d->childNodes as $child) {
             $desc .= $doc->saveHTML($child);

@@ -2,8 +2,35 @@
 declare(strict_types=1);
 
 const TC_ROOT = __DIR__ . '/..';
-const TC_MEDIA_DIR = TC_ROOT . '/media/produkty';
+// Fotky produktov sú vždy v koreni webu (/media/produkty), aj keď web beží v podpriečinku – zdieľa ich skúšobná aj ostrá verzia.
+define('TC_MEDIA_DIR', (!empty($_SERVER['DOCUMENT_ROOT']) && is_dir($_SERVER['DOCUMENT_ROOT']) ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') : TC_ROOT) . '/media/produkty');
 const TC_MEDIA_URL = '/media/produkty';
+
+/** Základná cesta webu (napr. '/novy' pri skúšobnej verzii v podpriečinku, inak ''). */
+function base_url(): string
+{
+    static $b = null;
+    if ($b === null) {
+        $b = rtrim((string)(tc_config()['base_url'] ?? ''), '/');
+    }
+    return $b;
+}
+
+function url(string $path = '/'): string
+{
+    return base_url() . $path;
+}
+
+/** Pri behu v podpriečinku doplní základnú cestu do všetkých absolútnych odkazov vo výstupe. */
+function tc_output_base_filter(string $html): string
+{
+    $b = base_url();
+    if ($b === '') {
+        return $html;
+    }
+    $html = preg_replace('~\b(href|src|action|data-src|poster)=(["\'])/(?!/|media/produkty/)~', '$1=$2' . $b . '/', $html) ?? $html;
+    return preg_replace('~url\((["\']?)/(?!/)~', 'url($1' . $b . '/', $html) ?? $html;
+}
 
 function tc_config(): array
 {
@@ -129,7 +156,7 @@ function setting_set(string $name, ?string $value): void
     db()->prepare('INSERT INTO tc_settings (name, value) VALUES (?, ?)')->execute([$name, $value]);
 }
 
-function e(?string $s): string
+function e($s): string
 {
     return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
@@ -218,9 +245,14 @@ function category_tree(): array
     foreach ($rows as $r) {
         $byParent[(int)($r['parent_id'] ?? 0)][] = $r;
     }
+    $totals = [];
+    foreach (db()->query('SELECT COALESCE(c.parent_id, c.id) AS top_id, COUNT(DISTINCT pc.product_id) AS n FROM tc_product_categories pc JOIN tc_categories c ON c.id = pc.category_id JOIN tc_products p ON p.id = pc.product_id AND p.active = 1 GROUP BY COALESCE(c.parent_id, c.id)')->fetchAll() as $r) {
+        $totals[(int)$r['top_id']] = (int)$r['n'];
+    }
     $tree = [];
     foreach ($byParent[0] ?? [] as $top) {
         $top['children'] = $byParent[(int)$top['id']] ?? [];
+        $top['total'] = $totals[(int)$top['id']] ?? 0;
         $tree[] = $top;
     }
     return $tree;
@@ -250,6 +282,10 @@ function store_image(string $tmpFile, int $productId): ?string
     $info = @getimagesize($tmpFile);
     if (!$info || !in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_GIF, IMAGETYPE_WEBP], true)) {
         return null;
+    }
+    if (!is_file(TC_MEDIA_DIR . '/../.htaccess')) {
+        @mkdir(TC_MEDIA_DIR, 0755, true);
+        @file_put_contents(dirname(TC_MEDIA_DIR) . '/.htaccess', "Options -Indexes\n<FilesMatch \"\\.(php|phtml|php\\d|phar|pl|py|cgi|sh)$\">\n  Require all denied\n</FilesMatch>\n");
     }
     $dir = TC_MEDIA_DIR . '/' . $productId;
     if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
@@ -290,7 +326,7 @@ function delete_image_file(string $rel): void
 {
     $path = realpath(TC_MEDIA_DIR . '/' . $rel);
     $base = realpath(TC_MEDIA_DIR);
-    if ($path && $base && str_starts_with($path, $base . DIRECTORY_SEPARATOR) && is_file($path)) {
+    if ($path && $base && strpos($path, $base . DIRECTORY_SEPARATOR) === 0 && is_file($path)) {
         @unlink($path);
     }
 }

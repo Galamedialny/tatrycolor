@@ -3,7 +3,7 @@
 header('Content-Type: text/plain; charset=utf-8');
 header('X-Robots-Tag: noindex');
 $out = [];
-$out[] = 'PHP: ' . PHP_VERSION . (version_compare(PHP_VERSION, '8.0', '>=') ? ' OK' : ' PRÍLIŠ STARÉ (treba 8.0+)');
+$out[] = 'PHP: ' . PHP_VERSION . (version_compare(PHP_VERSION, '7.4', '>=') ? ' OK' : ' PRÍLIŠ STARÉ (treba 7.4+)');
 foreach (['pdo_mysql', 'gd', 'curl', 'dom', 'mbstring'] as $ext) {
     $out[] = "rozšírenie $ext: " . (extension_loaded($ext) ? 'OK' : 'CHÝBA');
 }

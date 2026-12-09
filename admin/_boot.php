@@ -6,8 +6,9 @@ require __DIR__ . '/../includes/db.php';
 ini_set('session.cookie_httponly', '1');
 ini_set('session.use_strict_mode', '1');
 session_name('tcadmin');
-session_set_cookie_params(['path' => '/admin', 'httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS'])]);
+session_set_cookie_params(['path' => url('/admin'), 'httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS'])]);
 session_start();
+ob_start('tc_output_base_filter');
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
@@ -42,11 +43,11 @@ function is_logged_in(): bool
 function require_login(): void
 {
     if (!db_installed()) {
-        header('Location: /admin/setup.php');
+        header('Location: ' . url('/admin/setup.php'));
         exit;
     }
     if (!is_logged_in()) {
-        header('Location: /admin/login.php');
+        header('Location: ' . url('/admin/login.php'));
         exit;
     }
 }
@@ -64,7 +65,7 @@ function flash(?string $msg = null, string $type = 'ok'): ?array
 
 function redirect(string $url): void
 {
-    header('Location: ' . $url);
+    header('Location: ' . ($url !== '' && $url[0] === '/' ? url($url) : $url));
     exit;
 }
 

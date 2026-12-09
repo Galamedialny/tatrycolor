@@ -157,7 +157,7 @@ function site_foot(): void
       <?php foreach (SITE_HOURS as $h): ?><p class="hours"><?= icon('clock') ?> <span><b><?= e($h[0]) ?></b><br><?= e($h[1]) ?>, <?= e($h[2]) ?></span></p><?php endforeach; ?>
     </div>
   </div>
-  <div class="copy"><div class="container">© <?= date('Y') ?> Tatry Color s.r.o. · IČO 367 22 952 · Web vytvorila mediálna agentúra <a href="https://www.galamedia.sk/" target="_blank" rel="noopener">GALA MEDIA</a></div></div>
+  <div class="copy"><div class="container">© <?= date('Y') ?> Tatry Color s.r.o. · Web vytvorila mediálna agentúra <a href="https://www.galamedia.sk/" target="_blank" rel="noopener">GALA MEDIA</a></div></div>
 </footer>
 <a class="wa-float" href="https://wa.me/<?= SITE_WHATSAPP ?>" target="_blank" rel="noopener" aria-label="Napíšte nám na WhatsApp"><?= icon('wa') ?><span>Napíšte nám</span></a>
 <script src="/assets/js/site.js?v=3" defer></script>

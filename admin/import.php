@@ -216,8 +216,11 @@ function import_products_batch(int $page, bool $withImages): array
 
 /** Stiahne obrázok. Pri chybe skúsi https, opakuje pri 429 a nakoniec zmenšenú verziu z WP knižnice médií
  *  (niektoré originály na starom webe vracajú presmerovanie v slučke, ale ich zmenšeniny fungujú). */
+class RateLimitException extends RuntimeException {}
+
 function fetch_image(string $url): string
 {
+    usleep(700000); // šetrné tempo: max. cca 1 požiadavka za sekundu na starý web
     $url = preg_replace('#^http://#i', 'https://', $url);
     $try = function (string $u): string {
         for ($i = 0; $i < 3; $i++) {
@@ -225,7 +228,10 @@ function fetch_image(string $url): string
             if ($code === 200 && $body !== '' && strpos((string)($headers['content-type'] ?? 'image/'), 'image/') === 0) {
                 return $body;
             }
-            if ($code !== 429 && $code < 500) {
+            if ($code === 429) {
+                throw new RateLimitException('Starý katalóg hlási „Too Many Requests“ (429).');
+            }
+            if ($code < 500) {
                 return '';
             }
             sleep(2 + 3 * $i);
@@ -254,6 +260,9 @@ function media_alternatives(string $url): array
     try {
         [$items] = wp_api('/wp/v2/media', ['search' => $search, 'per_page' => 20]);
     } catch (Throwable $e) {
+        if (strpos($e->getMessage(), '(429') !== false) {
+            throw new RateLimitException('Starý katalóg hlási „Too Many Requests“ (429).');
+        }
         return [];
     }
     $want = preg_replace('#^https?://#i', '', $url);
@@ -307,7 +316,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['step'])) {
             setting_set('import_last', date('Y-m-d H:i:s'));
             echo json_encode(['ok' => true] + $res);
         }
+    } catch (RateLimitException $ex) {
+        echo json_encode(['ok' => false, 'rateLimited' => true, 'error' => $ex->getMessage()]);
     } catch (Throwable $ex) {
+        if (strpos($ex->getMessage(), '(429') !== false) {
+            echo json_encode(['ok' => false, 'rateLimited' => true, 'error' => 'Starý katalóg hlási „Too Many Requests“ (429).']);
+            exit;
+        }
         http_response_code(500);
         echo json_encode(['ok' => false, 'error' => $ex->getMessage()]);
     }
@@ -338,8 +353,9 @@ function log(t){ const l=$('log'); l.textContent = t + "\n" + l.textContent.slic
 async function call(data, tries = 3){
   const fd = new FormData(); fd.append('csrf', csrf); for (const k in data) fd.append(k, data[k]);
   for (let i = 1; i <= tries; i++) {
-    try { const r = await fetch('import.php', {method:'POST', body: fd}); const j = await r.json(); if (j.ok) return j; throw new Error(j.error || r.status); }
-    catch (e) { if (i === tries) throw e; log('Opakujem ('+e.message+')…'); await new Promise(r => setTimeout(r, 3000 * i)); }
+    let j;
+    try { const r = await fetch('import.php', {method:'POST', body: fd}); j = await r.json(); if (j.ok) return j; throw new Error(j.error || r.status); }
+    catch (e) { if ((j && j.rateLimited) || i === tries) { if (j && j.rateLimited) e.rateLimited = true; throw e; } log('Opakujem ('+e.message+')…'); await new Promise(r => setTimeout(r, 3000 * i)); }
   }
 }
 $('start').onclick = async () => {
@@ -356,11 +372,12 @@ $('start').onclick = async () => {
       $('bar').style.width = Math.round(page / pages * 100) + '%';
       $('status').textContent = `Dávka ${page} z ${pages} (${r.total} produktov)` + (imgErr ? ` · nepodarené fotky: ${imgErr}` : '');
       page++; localStorage.setItem('tcImportPage', page);
+      await new Promise(res => setTimeout(res, 1500)); // pauza medzi dávkami, aby sa starý web nepreťažil
     } while (running && page <= pages);
     if (page > pages) { localStorage.removeItem('tcImportPage'); $('status').textContent = 'Hotovo ✓ Import dokončený.' + (imgErr ? ` Nepodarené fotky: ${imgErr} (spustite import znova, doplní ich).` : ''); }
     else { $('status').textContent += ' · pozastavené, ďalšie spustenie pokračuje od dávky ' + page; }
     try { const c = await call({step:'counts'}); $('counts').textContent = `${c.products} produktov, ${c.categories} kategórií, ${c.images} fotiek, bez fotky ${c.noimg}`; } catch (e) {}
-  } catch (e) { $('status').textContent = 'Chyba: ' + e.message + ' – spustite znova, pokračuje sa od dávky ' + page + '.'; }
+  } catch (e) { if (e.rateLimited) { $('status').textContent = 'Import zastavený: starý katalóg dočasne obmedzil prístup (429). Počkajte aspoň hodinu a spustite znova, pokračuje sa od dávky ' + page + '.'; } else $('status').textContent = 'Chyba: ' + e.message + ' – spustite znova, pokračuje sa od dávky ' + page + '.'; }
   running = false; $('start').disabled = false; $('stop').disabled = true;
 };
 $('stop').onclick = () => { running = false; $('stop').disabled = true; };

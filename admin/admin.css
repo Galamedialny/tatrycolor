@@ -30,3 +30,13 @@ table.list{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
 .progress{height:12px;background:#eceef2;border-radius:99px;overflow:hidden;margin:10px 0}.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--o),var(--y),var(--g));transition:width .3s}
 .log{background:#0f1115;color:#cfe3c4;border-radius:10px;padding:12px;max-height:340px;overflow:auto;font-size:12px;white-space:pre-wrap}
 @media(max-width:900px){.cols{grid-template-columns:1fr}.side{position:static}.top{flex-wrap:wrap}.list .muted.small,.list th:nth-child(4){display:none}}
+h2{font-size:20px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:6px 0 16px}
+.kpi{background:#fafbfc;border:1px solid var(--line);border-radius:12px;padding:14px 16px}.kpi b{display:block;font-size:26px;line-height:1.1}.kpi span{color:var(--muted);font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:120px;padding:6px 0;border-bottom:1px solid var(--line)}.bars span{flex:1;background:#f3a01c;border-radius:2px 2px 0 0;min-width:2px}.bars span:hover{background:var(--o)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid2 .card{margin:0}
+.meter{display:block;height:6px;background:#eceef2;border-radius:99px;overflow:hidden;margin-top:4px}.meter i{display:block;height:100%;background:#f3a01c}
+.list td.num,.list th.num{text-align:right;white-space:nowrap}
+.periods{display:flex;gap:4px}.periods a.on{background:#24262d;color:#fff;border-color:#24262d}
+textarea.code{width:100%;min-height:140px;font:12px/1.4 ui-monospace,Menlo,monospace}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}

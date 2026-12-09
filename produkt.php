@@ -60,6 +60,7 @@ if ($finalPrice !== null) {
     $schema['offers'] = ['@type' => 'Offer', 'price' => number_format((float)$finalPrice, 2, '.', ''), 'priceCurrency' => 'EUR', 'availability' => 'https://schema.org/InStoreOnly', 'seller' => ['@type' => 'Organization', 'name' => 'Tatry Color']];
 }
 ?>
+<?= tracking_view_item($p, $subCat ?: $mainCat, $finalPrice) ?>
 <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 <div class="container"><nav class="crumbs" style="color:var(--muted);padding:22px 0 0"><a href="/">Domov</a><?php foreach ($crumbs as $l => $h): ?> <span>/</span> <a href="<?= e($h) ?>"><?= e($l) ?></a><?php endforeach; ?></nav></div>
 <section class="sec" style="padding-top:26px"><div class="container">

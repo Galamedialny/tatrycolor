@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/_boot.php';
+require_once __DIR__ . '/../includes/analytics.php';
 require_login();
 
 $id = (int)($_GET['id'] ?? 0);
@@ -171,6 +172,37 @@ admin_header($product ? $p['name'] : 'Nový produkt', 'products');
     </div>
   </div>
 </form>
+<?php if ($product): ?>
+<div class="card ga-card">
+  <div class="head-row"><h2>Návštevnosť produktu <span class="muted small">Google Analytics 4</span></h2><a class="btn" href="/admin/stats.php">Všetky štatistiky →</a></div>
+  <?php if (!ga4_configured()): ?>
+    <p class="muted">GA4 ešte nie je pripojené. Nastavíte ho v sekcii <a href="/admin/stats.php">Štatistiky</a>.</p>
+  <?php else:
+    try {
+        $daily = ga4_product_daily($p['slug']);
+        $max = max(1, ...array_map(fn($d) => $d['views'], $daily ?: [['views' => 0]]));
+        ?>
+    <div class="kpis">
+      <div class="kpi"><b><?= fmt_num(sum_days($daily, 7)) ?></b><span>zobrazení za 7 dní</span></div>
+      <div class="kpi"><b><?= fmt_num(sum_days($daily, 28)) ?></b><span>zobrazení za 28 dní</span></div>
+      <div class="kpi"><b><?= fmt_num(sum_days($daily, 90)) ?></b><span>zobrazení za 90 dní</span></div>
+    </div>
+    <?php if ($daily): ?>
+      <div class="bars" aria-label="Zobrazenia po dňoch za 90 dní">
+        <?php for ($i = 89; $i >= 0; $i--): $d = date('Ymd', strtotime("-$i days")); $v = $daily[$d]['views'] ?? 0; ?>
+          <span style="height:<?= max(2, round($v / $max * 100)) ?>%" title="<?= e(date('j. n. Y', strtotime($d))) ?>: <?= $v ?> zobrazení"></span>
+        <?php endfor; ?>
+      </div>
+      <p class="muted small">Zobrazenia stránky /produkt/<?= e($p['slug']) ?> po dňoch za posledných 90 dní (údaje sa obnovujú raz za hodinu).</p>
+    <?php else: ?>
+      <p class="muted">Za posledných 90 dní tento produkt v GA4 nemá žiadne zobrazenia.</p>
+    <?php endif;
+    } catch (Throwable $e) {
+        echo '<p class="flash err">' . e($e->getMessage()) . '</p>';
+    }
+  endif; ?>
+</div>
+<?php endif; ?>
 <script>
 document.querySelectorAll('.rte-bar button').forEach(b => b.addEventListener('click', () => {
   let val = b.dataset.val || null;

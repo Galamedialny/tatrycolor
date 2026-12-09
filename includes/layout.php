@@ -71,7 +71,7 @@ function site_head(string $title, string $description = '', string $canonical = 
 <meta name="description" content="<?= e($description ?: 'Farby, laky, autolaky, miešanie farieb, náradie, stavebná chémia a pracovné odevy v Poprade.') ?>">
 <?php if ($canonical !== ''): ?><link rel="canonical" href="https://www.tatrycolor.com<?= e($canonical) ?>"><?php endif; ?>
 <meta property="og:title" content="<?= e($title) ?>"><meta property="og:type" content="website"><meta property="og:image" content="https://www.tatrycolor.com/assets/images/logo-current.jpg">
-<link rel="icon" href="/ico/favicon.png">
+<link rel="icon" href="/assets/images/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/ico/favicon.png?v=2" sizes="32x32"><link rel="apple-touch-icon" href="/ico/apple-touch-icon.png?v=2"><meta name="theme-color" content="#22254a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v=9">

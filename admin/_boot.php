@@ -80,7 +80,7 @@ function admin_header(string $title, string $active = ''): void
     ];
     ?><!doctype html><html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title><?= e($title) ?> | Admin Tatry Color</title>
-<link rel="stylesheet" href="/admin/admin.css"><link rel="icon" href="/ico/favicon.png"></head><body>
+<link rel="stylesheet" href="/admin/admin.css"><link rel="icon" href="/assets/images/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/ico/favicon.png?v=2" sizes="32x32"></head><body>
 <?php if (is_logged_in()): ?>
 <header class="top"><a class="brand" href="/admin/"><img src="/assets/images/logo-current.jpg" alt=""> Admin Tatry Color</a>
 <nav><?php foreach ($nav as $k => [$href, $label]): ?><a href="<?= $href ?>"<?= $k === $active ? ' class="on"' : '' ?>><?= $label ?></a><?php endforeach; ?>

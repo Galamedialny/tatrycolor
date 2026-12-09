@@ -74,7 +74,7 @@ function site_head(string $title, string $description = '', string $canonical = 
 <link rel="icon" href="/ico/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=4">
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"PaintStore","name":"Tatry Color","image":"https://www.tatrycolor.com/assets/images/logo-current.jpg","address":{"@type":"PostalAddress","streetAddress":"Hraničná 4715","postalCode":"058 01","addressLocality":"Poprad","addressCountry":"SK"},"telephone":"<?= SITE_PHONE ?>","email":"<?= SITE_EMAIL ?>","url":"https://www.tatrycolor.com/"}</script>
 </head>
 <body class="<?= e($bodyClass) ?>">
@@ -84,7 +84,7 @@ function site_head(string $title, string $description = '', string $canonical = 
 </div></div>
 <header class="header">
   <div class="container header-in">
-    <a class="logo" href="/"><img src="/assets/images/logo-current.jpg" alt="Tatry Color" width="120" height="78"><span>Tatry Color<small>Farby · laky · Poprad</small></span></a>
+    <a class="logo" href="/" aria-label="Tatry Color – domov"><img src="/assets/images/logo-tc-white.png" alt="Tatry Color – všetko pod jednou strechou" width="151" height="70"></a>
     <nav class="nav" id="nav" aria-label="Hlavné menu">
       <a href="/">Domov</a>
       <div class="dd mega"><a href="/katalog" class="dd-t">Sortiment <?= icon('chev') ?></a>
@@ -145,7 +145,7 @@ function site_foot(): void
 </div></section>
 <footer class="footer">
   <div class="container footer-in">
-    <div class="f-col f-brand"><a class="logo" href="/"><img src="/assets/images/logo-current.jpg" alt="Tatry Color" width="120" height="78"></a>
+    <div class="f-col f-brand"><a class="logo" href="/"><img src="/assets/images/logo-tc-white.png" alt="Tatry Color" width="194" height="90"></a>
       <p>Predajňa farieb, lakov a autolakov v Poprade od roku 2006. Miešanie tisícov odtieňov na počkanie, náradie, stavebná chémia a pracovné odevy pod jednou strechou.</p>
       <div class="f-social"><a href="<?= SITE_FACEBOOK ?>" target="_blank" rel="noopener" aria-label="Facebook"><?= icon('fb') ?></a><a href="<?= SITE_INSTAGRAM ?>" target="_blank" rel="noopener" aria-label="Instagram"><?= icon('ig') ?></a><a href="https://wa.me/<?= SITE_WHATSAPP ?>" target="_blank" rel="noopener" aria-label="WhatsApp"><?= icon('wa') ?></a></div></div>
     <div class="f-col"><h3>Sortiment</h3><?php foreach ($cats as $c): ?><a href="/katalog/<?= e($c['slug']) ?>"><?= e($c['name']) ?></a><?php endforeach; ?><a href="/katalog"><b>Celý katalóg →</b></a></div>

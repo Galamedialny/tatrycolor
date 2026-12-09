@@ -5,6 +5,12 @@ name: Nasadenie na Exohosting
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "full = celý web, check = iba kontrola servera (DB, PHP) do priečinka _tc_check"
+        required: true
+        default: "check"
+        type: choice
+        options: [check, full]
       server_dir:
         description: "Priečinok na FTP (napr. ./ alebo ./novy/). Prázdne = hodnota zo secret FTP_DIR alebo ./"
         required: false
@@ -43,7 +49,26 @@ jobs:
             file_put_contents("includes/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");
           '
 
+      - name: Príprava kontroly servera
+        if: github.event.inputs.mode == 'check'
+        run: |
+          mkdir -p _check/includes
+          cp tools/check.php _check/index.php
+          cp includes/config.php includes/.htaccess _check/includes/
+
+      - name: Nahratie kontroly servera cez FTP
+        if: github.event.inputs.mode == 'check'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./_check/
+          server-dir: ${{ secrets.FTP_DIR || './' }}_tc_check/
+          state-name: .ftp-check-state.json
+
       - name: Nahratie cez FTP
+        if: github.event.inputs.mode == 'full'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_HOST }}
@@ -65,3 +90,5 @@ jobs:
             vercel.json
             .npmrc
             includes/config.sample.php
+            tools/**
+            _check/**

@@ -86,10 +86,10 @@ site_head(
 );
 page_banner($title, $crumbs, '/assets/images/art/slider02.jpg', $q !== '' ? 'Hľadaný výraz: „' . $q . '“' : '');
 ?>
-<section class="sec"><div class="container shop">
+<section class="sec sec-shop"><div class="container shop">
   <aside class="sidebar">
-    <div class="side-box">
-      <h3>Kategórie</h3>
+    <details class="side-box cat-box" id="catBox" open>
+      <summary><h3>Kategórie</h3><span class="cat-cur"><?= e($current ? $current['name'] : ($sale ? 'Akcie a zľavy' : 'Všetky produkty')) ?></span></summary>
       <ul class="catmenu">
         <li><a href="/katalog"<?= !$current && !$sale && $q === '' ? ' class="on"' : '' ?>>Všetky produkty</a></li>
         <li><a href="/katalog?akcia=1"<?= $sale && !$current ? ' class="on"' : '' ?>>Akcie a zľavy</a></li>
@@ -101,11 +101,12 @@ page_banner($title, $crumbs, '/assets/images/art/slider02.jpg', $q !== '' ? 'Hľ
           </ul><?php endif; ?></li>
         <?php endforeach; ?>
       </ul>
-    </div>
-    <div class="side-box">
+    </details>
+    <script>if (window.matchMedia('(max-width: 980px)').matches) document.getElementById('catBox').removeAttribute('open');</script>
+    <div class="side-box side-help">
       <h3>Poradíme vám</h3>
       <p style="margin:0 0 12px">Neviete si vybrať alebo potrebujete namiešať odtieň?</p>
-      <a class="btn btn-amber" style="width:100%;justify-content:center" href="tel:<?= SITE_PHONE_TEL ?>"><?= icon('phone') ?> Zavolať</a>
+      <a class="btn btn-amber" style="width:100%;justify-content:center" href="tel:<?= SITE_PHONE_TEL ?>"><?= icon('phone') ?> Zavolajte nám</a>
     </div>
   </aside>
 

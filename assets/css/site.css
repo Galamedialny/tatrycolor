@@ -132,6 +132,7 @@ h2{font-size:clamp(26px,3vw,36px);text-transform:uppercase;letter-spacing:.02em}
 .shop{display:grid;grid-template-columns:270px 1fr;gap:34px;align-items:start}
 .sidebar{position:sticky;top:104px}
 .side-box{border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:20px;background:#fff}
+.cat-box summary{list-style:none;cursor:default}.cat-box summary::-webkit-details-marker{display:none}.cat-cur{display:none}
 .side-box h3{font-size:17px;text-transform:uppercase;border-bottom:2px solid var(--amber);padding-bottom:10px;margin-bottom:10px}
 .catmenu{list-style:none;margin:0;padding:0;max-height:62vh;overflow:auto}
 .catmenu li{border-bottom:1px solid var(--line)}.catmenu li:last-child{border:0}
@@ -187,6 +188,12 @@ h2{font-size:clamp(26px,3vw,36px);text-transform:uppercase;letter-spacing:.02em}
  .dd-m,.mega .dd-m{position:static;display:block;box-shadow:none;border:0;background:transparent;width:auto;padding:0 0 6px 12px}.dd-m a,.mega-in a{color:#c9cbe0;padding:6px 8px}.mega-in{grid-template-columns:1fr}
  .usp,.cats,.pgrid,.news,.brands,.brands.partners{grid-template-columns:repeat(2,1fr)}.usp{margin-top:20px}.usp div{border-right:0;border-bottom:1px solid var(--line)}
  .promo,.services,.visit,.content,.shop,.pd,.footer-in{grid-template-columns:1fr}.sidebar,.side-card{position:static}.shop .pgrid{grid-template-columns:repeat(2,1fr)}
+ .side-help{display:none}.sec.sec-shop{padding-top:18px}.sidebar .side-box{margin-bottom:14px}
+ .cat-box{padding:0}.cat-box summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px}.cat-box summary h3{border:0;margin:0;padding:0;font-size:15px}
+ .cat-cur{display:block;margin-left:auto;color:var(--amber-d);font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+ .cat-box summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg);margin:-4px 2px 0 4px;transition:.2s}.cat-box[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+ .cat-box .catmenu{padding:0 18px 12px}
+ .banner{padding:30px 0 26px}.banner h1{font-size:26px;margin-bottom:6px}
  .gallery{grid-template-columns:repeat(3,1fr)}.topbar .tb-info span{display:none}.parallax{background-attachment:scroll}
 }
 @media(max-width:620px){

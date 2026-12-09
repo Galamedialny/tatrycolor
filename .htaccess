@@ -1,6 +1,22 @@
 RewriteEngine On
+
+# Ochrana interných súborov
+RewriteRule ^includes/ - [F,L]
+RewriteRule ^(\.git|\.github|scripts|node_modules)/ - [F,L]
+<FilesMatch "(^\.|\.(md|json|lock|sh|sql|sqlite)$|^package)">
+  Require all denied
+</FilesMatch>
+
+# Katalóg produktov
+RewriteRule ^katalog/?$ katalog.php [L,QSA]
+RewriteRule ^katalog/([a-z0-9-]+)/?$ katalog.php?kategoria=$1 [L,QSA]
+RewriteRule ^produkt/([a-z0-9-]+)/?$ produkt.php?slug=$1 [L,QSA]
+
+# Pekné URL bez .html
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]
-DirectoryIndex index.html
+
+DirectoryIndex index.html index.php
+Options -Indexes

@@ -1,0 +1,67 @@
+name: Nasadenie na Exohosting
+
+# Spúšťa sa ručne (Actions → Nasadenie na Exohosting → Run workflow),
+# aby sa ostrý web nikdy neprepísal omylom.
+on:
+  workflow_dispatch:
+    inputs:
+      server_dir:
+        description: "Priečinok na FTP (napr. ./ alebo ./novy/). Prázdne = hodnota zo secret FTP_DIR alebo ./"
+        required: false
+        default: ""
+
+concurrency:
+  group: deploy-exohosting
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kontrola PHP syntaxe
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Vytvorenie includes/config.php zo Secrets
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          for v in DB_HOST DB_NAME DB_USER DB_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "Chýba secret $v"; exit 1; fi
+          done
+          php -r '
+            $c = [
+              "db_dsn" => "mysql:host=" . getenv("DB_HOST") . ";dbname=" . getenv("DB_NAME") . ";charset=utf8mb4",
+              "db_user" => getenv("DB_USER"),
+              "db_pass" => getenv("DB_PASSWORD"),
+              "import_source" => "https://produkty.tatrycolor.com",
+            ];
+            file_put_contents("includes/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");
+          '
+
+      - name: Nahratie cez FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ github.event.inputs.server_dir || secrets.FTP_DIR || './' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .openai/**
+            scripts/**
+            vendor/**
+            node_modules/**
+            media/produkty/**
+            README.md
+            package.json
+            package-lock.json
+            vercel.json
+            .npmrc
+            includes/config.sample.php

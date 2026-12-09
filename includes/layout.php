@@ -74,7 +74,7 @@ function site_head(string $title, string $description = '', string $canonical = 
 <link rel="icon" href="/ico/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"PaintStore","name":"Tatry Color","image":"https://www.tatrycolor.com/assets/images/logo-current.jpg","address":{"@type":"PostalAddress","streetAddress":"Hraničná 4715","postalCode":"058 01","addressLocality":"Poprad","addressCountry":"SK"},"telephone":"<?= SITE_PHONE ?>","email":"<?= SITE_EMAIL ?>","url":"https://www.tatrycolor.com/"}</script>
 </head>
 <body class="<?= e($bodyClass) ?>">

@@ -8,9 +8,10 @@ RewriteRule ^(includes|tools|scripts|\.git|\.github)(/|$) - [F,L]
 </FilesMatch>
 
 # Staré adresy *.html -> nové bez prípony
-RewriteRule ^index\.html?$ ./ [R=301,L]
-RewriteRule ^podstranky/ ./ [R=301,L]
-RewriteRule ^([a-z_]+)\.html$ $1 [R=301,L]
+# (absolútna https adresa, inak server presmeruje na http://)
+RewriteRule ^index\.html?$ https://%{HTTP_HOST}/ [R=301,L]
+RewriteRule ^podstranky/ https://%{HTTP_HOST}/ [R=301,L]
+RewriteRule ^([a-z_]+)\.html$ https://%{HTTP_HOST}/$1 [R=301,L,QSA]
 
 # Katalóg produktov
 RewriteRule ^katalog/?$ katalog.php [L,QSA]

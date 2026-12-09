@@ -56,7 +56,7 @@ jobs:
       - name: Nastavenie ciest pre skúšobnú verziu
         if: github.event.inputs.target == 'novy'
         run: |
-          sed -i 's#^RewriteBase /$#RewriteBase /novy/#; s#^ErrorDocument 404 /page.php#ErrorDocument 404 /novy/page.php#' .htaccess
+          sed -i 's#^RewriteBase /$#RewriteBase /novy/#; s#^ErrorDocument 404 /page.php#ErrorDocument 404 /novy/page.php#; s#https://%{HTTP_HOST}/#https://%{HTTP_HOST}/novy/#g' .htaccess
           grep -n 'RewriteBase\|ErrorDocument' .htaccess
 
       - name: Príprava kontroly servera

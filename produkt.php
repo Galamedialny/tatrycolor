@@ -51,17 +51,20 @@ if ($mainCat) { $crumbs[$mainCat['name']] = '/katalog/' . $mainCat['slug']; }
 if ($subCat) { $crumbs[$subCat['name']] = '/katalog/' . $subCat['slug']; }
 
 site_head($p['name'], mb_substr($plain !== '' ? $plain : $p['name'] . ' – Tatry Color Poprad', 0, 155), '/produkt/' . $p['slug'], 'product-page');
-$schema = [
-    '@context' => 'https://schema.org', '@type' => 'Product', 'name' => $p['name'],
-    'description' => mb_substr($plain, 0, 500),
-    'image' => array_map(function ($i) { return 'https://www.tatrycolor.com' . TC_MEDIA_URL . '/' . $i['path']; }, $images),
-];
-if ($finalPrice !== null) {
-    $schema['offers'] = ['@type' => 'Offer', 'price' => number_format((float)$finalPrice, 2, '.', ''), 'priceCurrency' => 'EUR', 'availability' => 'https://schema.org/InStoreOnly', 'seller' => ['@type' => 'Organization', 'name' => 'Tatry Color']];
+// Google vyžaduje pri Product aspoň jedno z offers / review / aggregateRating.
+// Recenzie ani hodnotenia nemáme, preto Product schému vypisujeme iba pri produktoch s cenou.
+$schema = null;
+if ($finalPrice !== null && (float)$finalPrice > 0) {
+    $schema = [
+        '@context' => 'https://schema.org', '@type' => 'Product', 'name' => $p['name'],
+        'description' => mb_substr($plain, 0, 500),
+        'image' => array_map(function ($i) { return 'https://www.tatrycolor.com' . TC_MEDIA_URL . '/' . $i['path']; }, $images),
+        'offers' => ['@type' => 'Offer', 'url' => 'https://www.tatrycolor.com/produkt/' . $p['slug'], 'price' => number_format((float)$finalPrice, 2, '.', ''), 'priceCurrency' => 'EUR', 'availability' => 'https://schema.org/InStoreOnly', 'seller' => ['@type' => 'Organization', 'name' => 'Tatry Color']],
+    ];
 }
 ?>
 <?= tracking_view_item($p, $subCat ?: $mainCat, $finalPrice) ?>
-<script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
+<?php if ($schema): ?><script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script><?php endif; ?>
 <div class="container"><nav class="crumbs" style="color:var(--muted);padding:22px 0 0"><a href="/">Domov</a><?php foreach ($crumbs as $l => $h): ?> <span>/</span> <a href="<?= e($h) ?>"><?= e($l) ?></a><?php endforeach; ?></nav></div>
 <section class="sec" style="padding-top:26px"><div class="container">
   <div class="pd">

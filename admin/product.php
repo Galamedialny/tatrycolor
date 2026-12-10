@@ -180,7 +180,7 @@ admin_header($product ? $p['name'] : 'Nový produkt', 'products');
   <?php else:
     try {
         $daily = ga4_product_daily($p['slug']);
-        $max = max(1, ...array_map(fn($d) => $d['views'], $daily ?: [['views' => 0]]));
+        $max = max(1, ...array_values(array_map(fn($d) => $d['views'], $daily ?: [['views' => 0]])));
         ?>
     <div class="kpis">
       <div class="kpi"><b><?= fmt_num(sum_days($daily, 7)) ?></b><span>zobrazení za 7 dní</span></div>

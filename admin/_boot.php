@@ -93,5 +93,5 @@ function admin_header(string $title, string $active = ''): void
 
 function admin_footer(): void
 {
-    echo "</main></body></html>";
+    echo '</main><footer class="admin-foot">Tento redakčný systém vytvorila mediálna agentúra <a href="https://www.galamedia.sk/" target="_blank" rel="noopener">GALA MEDIA</a></footer></body></html>';
 }

@@ -110,7 +110,7 @@ admin_header('Štatistiky', 'stats');
     <?php else:
       $dayMap = [];
       foreach ($daily['rows'] as $r) { $dayMap[$r['dim'][0]] = $r['met']; }
-      $maxDay = max(1, ...array_map(fn($m) => $m[1], $dayMap ?: [[0, 0]]));
+      $maxDay = max(1, ...array_values(array_map(fn($m) => $m[1], $dayMap ?: [[0, 0]])));
       // produkty z databázy podľa slugu
       $topSlugs = array_slice(array_keys($prodViews), 0, 30);
       $prodBySlug = [];
@@ -120,7 +120,7 @@ admin_header('Štatistiky', 'stats');
           $st->execute($topSlugs);
           foreach ($st->fetchAll() as $r) { $prodBySlug[$r['slug']] = $r; }
       }
-      $maxProd = max(1, ...array_map(fn($v) => $v['views'], $prodViews ?: [['views' => 0]]));
+      $maxProd = max(1, ...array_values(array_map(fn($v) => $v['views'], $prodViews ?: [['views' => 0]])));
       $totalProdViews = array_sum(array_column($prodViews, 'views'));
     ?>
     <div class="kpis">

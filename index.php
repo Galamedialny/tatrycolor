@@ -28,10 +28,15 @@ try {
 }
 
 $slides = [
-    ['/assets/images/art/slider01.jpg', 'Farby • laky • Poprad', 'Všetko pre <em>farby a laky</em> pod jednou strechou', 'Interiérové a fasádne farby, laky, lazúry, autolaky, náradie a pracovné odevy. Odborne poradíme a odtieň namiešame na počkanie.', ['Do katalógu', '/katalog'], ['Kontakt', '/kontakt']],
+    ['/assets/images/art/fasada.jpg', 'Farby • laky • Poprad', 'Všetko pre <em>farby a laky</em> pod jednou strechou', 'Interiérové a fasádne farby, laky, lazúry, autolaky, náradie a pracovné odevy. Odborne poradíme a odtieň namiešame na počkanie.', ['Do katalógu', '/katalog'], ['Kontakt', '/kontakt']],
     ['/assets/images/art/slider03.jpg', 'Miešanie na počkanie', 'Až <em>14 000 odtieňov</em> DULUX a CAPAROL', 'Interiérové aj fasádne farby a omietky vám namiešame presne podľa vzorkovníka. Autolaky Lesonal miešame a plníme aj do sprejov.', ['Interiérové farby', '/katalog/interierove-farby'], ['Autolaky', '/katalog/autolaky-a-doplnky']],
-    ['/assets/images/art/slider05.jpg', 'Zľavy Zima 2026', 'Aktuálne <em>akcie a zľavy</em>', 'Pozrite si zimný akciový leták a produkty v akcii priamo v katalógu.', ['Pozrieť akcie', '/akcie'], ['Prenájom plošín', 'https://www.plosinypopradtatry.sk/']],
 ];
+if (promo_active()) {
+    array_splice($slides, 1, 0, [
+        ['/assets/images/akcie/zima2026/slide-1.jpg', 'Akcia do 31. 12. 2026', 'Zima plná <em>farieb</em>', 'Dulux, Remal, Stemal, Knauf, Het aj striekacia pištoľ Wagner za zimné ceny. Akcia platí do 31. 12. 2026.', ['Pozrieť akcie', '/akcie#farby'], ['Stiahnuť leták', '/assets/images/pdf/zlavy.pdf?v=zima26']],
+        ['/assets/images/akcie/zima2026/slide-2.jpg', 'Pracovné odevy • akcia', 'Zimná výbava za <em>horúce ceny</em>', 'Zimné bundy, montérky a pracovná obuv CXS so zľavou. Akcia platí do 31. 12. 2026.', ['Pozrieť akcie', '/akcie#odevy'], ['Pracovné odevy', 'https://www.pracovneodevypoprad.sk/']],
+    ]);
+}
 
 site_head('Tatry Color Poprad', 'Farby, laky, autolaky a miešanie farieb v Poprade. Katalóg viac ako 1500 produktov – farby, náradie, stavebná chémia a pracovné odevy.', '/', 'home');
 ?>
@@ -76,8 +81,9 @@ site_head('Tatry Color Poprad', 'Farby, laky, autolaky a miešanie farieb v Popr
 </div></section>
 <?php endif; ?>
 
-<section class="sec"><div class="container promo">
-  <a class="promo-card" href="/akcie" style="background-image:url('/assets/images/akcie/a1.jpg')"><span class="tag">Zima 2026</span><div><h3>Zľavy v Tatry Colore</h3><p>Aktuálny akciový leták na farby, laky a príslušenstvo.</p><span class="btn btn-amber">Pozrieť akcie</span></div></a>
+<section class="sec"><div class="container promo promo-3">
+  <a class="promo-card" href="/akcie#farby" style="background-image:url('/assets/images/art/predajna-farby.jpg')"><span class="tag">Zima 2026</span><div><h3>Zima plná farieb</h3><p>Interiérové farby, omietky a penetrácie v akcii do 31. 12. 2026.</p><span class="btn btn-amber">Pozrieť akcie</span></div></a>
+  <a class="promo-card" href="/akcie#odevy" style="background-image:url('/assets/images/art/predajna-odevy.jpg')"><span class="tag">Zima 2026</span><div><h3>Zimná výbava</h3><p>Zimné bundy, montérky a obuv za horúce ceny do 31. 12. 2026.</p><span class="btn btn-amber">Pozrieť akcie</span></div></a>
   <a class="promo-card" href="https://www.facebook.com/sanmarcopoprad" target="_blank" rel="noopener" style="background-image:url('/assets/images/art/slider06.jpg')"><span class="tag">Novinka</span><div><h3>Showroom San Marco</h3><p>Otvorili sme nový showroom dekoratívnych omietok San Marco v Poprade.</p><span class="btn btn-amber">Viac na Facebooku</span></div></a>
 </div></section>
 
@@ -102,7 +108,7 @@ site_head('Tatry Color Poprad', 'Farby, laky, autolaky a miešanie farieb v Popr
     <a href="/katalog/natery-na-kov"><?= icon('drop') ?><b>Polyuretánové farby 2v1</b><span>Miešame polyuretánové farby (základ aj vrch) na počkanie.</span></a>
     <a href="https://www.plosinypopradtatry.sk/" target="_blank" rel="noopener"><?= icon('truck') ?><b>Prenájom plošín</b><span>Pracovné plošiny od 100 € / deň vrátane zaškolenia.</span></a>
     <a href="https://www.leseniepoprad.sk/" target="_blank" rel="noopener"><?= icon('grid') ?><b>Prenájom lešenia</b><span>Lešenie od 0,10 € / deň pre menšie aj veľké stavby.</span></a>
-    <a href="https://www.pracovneodevypoprad.sk/" target="_blank" rel="noopener"><?= icon('tag') ?><b>Pracovné odevy</b><span>Rukavice, obuv, prilby, reflexné a ochranné odevy.</span></a>
+    <a href="https://www.pracovneodevypoprad.sk/" target="_blank" rel="noopener"><?= icon('tag') ?><b>Pracovné odevy</b><span>Zimné bundy, montérky, obuv, rukavice a ochranné pomôcky.</span></a>
   </div>
 </div></section>
 

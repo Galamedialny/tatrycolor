@@ -10,12 +10,12 @@ return [
         'body' => '
 <h2>Tatry Color – farby, laky Poprad</h2>
 <p>Spoločnosť <strong>Tatry Color s.r.o.</strong> bola založená v roku 2006 a patríme medzi najväčších predajcov farieb a lakov v podtatranskom regióne. Venujeme sa predaju kompletného sortimentu farieb a lakov, maliarskych potrieb, autolakov, pracovných odevov a drogérie.</p>
-<p>V oblasti interiérových a fasádnych farieb a fasádnych omietok vám dokážeme namiešať až <strong>14 000 odtieňov</strong> značiek DULUX a CAPAROL. Tónovanie farieb aj autolakov robíme tónovacími systémami na počkanie.</p>
+<p>V oblasti interiérových a fasádnych farieb a fasádnych omietok vám dokážeme namiešať až <strong>12 000 odtieňov</strong> značiek DULUX a CAPAROL. Tónovanie farieb aj autolakov robíme tónovacími systémami na počkanie.</p>
 <p>V ponuke služieb nájdete aj prenájom plošín a lešenia, realizáciu zatepľovacích systémov a maliarske práce.</p>
 <h3>Prečo nakupovať u nás</h3>
 <ul><li><strong>Kvalitné služby</strong> – aj preto sme najsilnejšia prevádzka v Poprade.</li><li><strong>Profesionálny prístup</strong> – zanietený tím ľudí, ktorí sú tu pre vás.</li><li><strong>Spokojný zákazník</strong> – nás stále odporučí.</li></ul>
 <p>Vďaka dlhoročnému pôsobeniu pod Tatrami sme vybudovali veľké centrum FARBY LAKY POPRAD. Neváhajte nás kontaktovať.</p>
-<div class="people"><div><b>Juraj Valigurský</b>konateľ<br><a href="tel:+421917346805">+421 917 346 805</a></div><div><b>Igor Valigurský</b>konateľ<br><a href="tel:+421948178228">+421 948 178 228</a></div></div>',
+<div class="people"><div><b>Juraj Valigurský</b>konateľ<br><a href="tel:+421910666632">+421 910 666 632</a></div><div><b>Igor Valigurský</b>konateľ<br><a href="tel:+421948178228">+421 948 178 228</a></div></div>',
         'gallery' => ['art' => '~^(fasada|predajna-(farby|odevy)|office02)\.jpg$~'],
     ],
     'kontakt' => [
@@ -26,7 +26,7 @@ return [
 <h2>Tatry Color s.r.o.</h2>
 <p>Hraničná 4715, 058 01 Poprad<br>IČO: 367 22 952<br>IČ DPH: SK2022303998</p>
 <h3>Zodpovedné osoby</h3>
-<div class="people"><div><b>Juraj Valigurský</b>konateľ<br><a href="tel:+421917346805">+421 917 346 805</a></div><div><b>Igor Valigurský</b>konateľ<br><a href="tel:+421948178228">+421 948 178 228</a></div></div>
+<div class="people"><div><b>Juraj Valigurský</b>konateľ<br><a href="tel:+421910666632">+421 910 666 632</a></div><div><b>Igor Valigurský</b>konateľ<br><a href="tel:+421948178228">+421 948 178 228</a></div></div>
 <h3>Služby, ktoré ponúkame</h3>
 <ul><li>Miešanie interiérových a fasádnych farieb a autolakov na počkanie</li><li><a href="https://www.plosinypopradtatry.sk/" target="_blank" rel="noopener">Prenájom plošín</a></li><li><a href="https://www.leseniepoprad.sk/" target="_blank" rel="noopener">Prenájom lešenia</a></li><li>Prenájom kontajnerov</li><li><a href="/striekaca_pistol">Prenájom striekacej pištole</a></li></ul>
 <iframe class="map" style="height:380px;margin-top:20px" src="https://www.google.com/maps?q=Hrani%C4%8Dn%C3%A1%204715%20Poprad&output=embed" loading="lazy" title="Mapa"></iframe>',

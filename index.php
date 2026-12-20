@@ -33,16 +33,16 @@ $slides = [
 ];
 if (promo_active()) {
     array_splice($slides, 1, 0, [
-        ['/assets/images/akcie/zima2026/slide-1.jpg', 'Akcia do 31. 12. 2026', 'Zima plná <em>farieb</em>', 'Dulux, Remal, Stemal, Knauf, Het aj striekacia pištoľ Wagner za zimné ceny. Akcia platí do 31. 12. 2026.', ['Pozrieť akcie', '/akcie#farby'], ['Stiahnuť leták', '/assets/images/pdf/zlavy.pdf?v=zima26']],
-        ['/assets/images/akcie/zima2026/slide-2.jpg', 'Pracovné odevy • akcia', 'Zimná výbava za <em>horúce ceny</em>', 'Zimné bundy, montérky a pracovná obuv CXS so zľavou. Akcia platí do 31. 12. 2026.', ['Pozrieť akcie', '/akcie#odevy'], ['Pracovné odevy', 'https://www.pracovneodevypoprad.sk/']],
+        ['/assets/images/akcie/zima2026/slide-1.jpg|/assets/images/akcie/zima2026/slide-1-m.jpg', 'Akcia do 31. 12. 2026', 'Zima plná <em>farieb</em>', 'Dulux, Remal, Stemal, Knauf, Het aj striekacia pištoľ Wagner za zimné ceny. Akcia platí do 31. 12. 2026.', ['Pozrieť akcie', '/akcie#farby'], ['Stiahnuť leták', '/assets/images/pdf/zlavy.pdf?v=zima26']],
+        ['/assets/images/akcie/zima2026/slide-2.jpg|/assets/images/akcie/zima2026/slide-2-m.jpg', 'Pracovné odevy • akcia', 'Zimná výbava za <em>horúce ceny</em>', 'Zimné bundy, montérky a pracovná obuv CXS so zľavou. Akcia platí do 31. 12. 2026.', ['Pozrieť akcie', '/akcie#odevy'], ['Pracovné odevy', 'https://www.pracovneodevypoprad.sk/']],
     ]);
 }
 
 site_head('Tatry Color Poprad', 'Farby, laky, autolaky a miešanie farieb v Poprade. Katalóg viac ako 1500 produktov – farby, náradie, stavebná chémia a pracovné odevy.', '/', 'home');
 ?>
 <section class="hero" aria-label="Novinky">
-  <?php foreach ($slides as $i => $s): ?>
-  <div class="slide<?= $i === 0 ? ' on' : '' ?>" style="background-image:url('<?= e($s[0]) ?>')"><div class="container"><div class="slide-txt">
+  <?php foreach ($slides as $i => $s): [$bg, $bgM] = array_pad(explode('|', $s[0]), 2, ''); ?>
+  <div class="slide<?= $i === 0 ? ' on' : '' ?>" style="background-image:url('<?= e($bg) ?>')<?= $bgM ? ";--bg-m:url('" . e($bgM) . "')" : '' ?>"><div class="container"><div class="slide-txt">
     <span class="kick"><?= e($s[1]) ?></span>
     <?= $i === 0 ? '<h1>' . $s[2] . '</h1>' : '<h2>' . $s[2] . '</h2>' ?>
     <p><?= e($s[3]) ?></p>

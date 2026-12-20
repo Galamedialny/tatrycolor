@@ -195,7 +195,7 @@ h2{font-size:clamp(26px,3vw,36px);text-transform:uppercase;letter-spacing:.02em}
  .cat-cur{display:block;margin-left:auto;color:var(--amber-d);font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
  .cat-box summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg);margin:-4px 2px 0 4px;transition:.2s}.cat-box[open] summary::after{transform:rotate(-135deg);margin-top:4px}
  .cat-box .catmenu{padding:0 18px 12px}
- .banner{padding:30px 0 26px}.banner h1{font-size:26px;margin-bottom:6px}
+ .slide[style*="--bg-m"]{background-image:var(--bg-m)!important}.banner{padding:30px 0 26px}.banner h1{font-size:26px;margin-bottom:6px}
  .gallery{grid-template-columns:repeat(3,1fr)}.topbar .tb-info span{display:none}.parallax{background-attachment:scroll}
 }
 @media(max-width:620px){

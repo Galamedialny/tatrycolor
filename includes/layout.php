@@ -14,6 +14,13 @@ const SITE_HOURS = [
     ['Otváracie hodiny', 'Po – Pi 7:00 – 17:00', 'So 8:00 – 12:00'],
 ];
 const SITE_FACEBOOK = 'https://www.facebook.com/pracovneodevypp';
+// Aktuálna zimná akcia (plagáty v assets/images/akcie/zima2026). Po tomto dni sa
+// akciové bannery na úvodnej stránke a lišta v hlavičke samé skryjú.
+const PROMO_UNTIL = '2026-12-31';
+function promo_active(): bool
+{
+    return date('Y-m-d') <= PROMO_UNTIL;
+}
 const SITE_INSTAGRAM = 'https://www.instagram.com/tatrycolor_poprad/';
 
 ob_start('tc_output_base_filter');
@@ -83,6 +90,7 @@ function site_head(string $title, string $description = '', string $canonical = 
 <?= tracking_body() ?>
 <div class="topbar"><div class="container topbar-in">
   <div class="tb-social"><a href="<?= SITE_FACEBOOK ?>" target="_blank" rel="noopener" aria-label="Facebook"><?= icon('fb') ?></a><a href="<?= SITE_INSTAGRAM ?>" target="_blank" rel="noopener" aria-label="Instagram"><?= icon('ig') ?></a></div>
+  <?php if (promo_active()): ?><a class="tb-promo" href="/akcie">❄ Zimné akcie do 31. 12. 2026 →</a><?php endif; ?>
   <div class="tb-info"><span><?= icon('pin') ?> <?= SITE_ADDRESS ?></span><a href="tel:<?= SITE_PHONE_TEL ?>"><?= icon('phone') ?> <?= SITE_PHONE ?></a><a href="mailto:<?= SITE_EMAIL ?>"><?= icon('mail') ?> <?= SITE_EMAIL ?></a></div>
 </div></div>
 <header class="header">
@@ -116,7 +124,7 @@ function site_head(string $title, string $description = '', string $canonical = 
 <?php
 }
 
-function page_banner(string $title, array $crumbs = [], string $image = '/assets/images/art/slider01.jpg', string $sub = ''): void
+function page_banner(string $title, array $crumbs = [], string $image = '/assets/images/art/fasada.jpg', string $sub = ''): void
 {
     ?><section class="banner" style="background-image:linear-gradient(rgba(20,23,52,.72),rgba(20,23,52,.72)),url('<?= e($image) ?>')">
   <div class="container"><h1><?= e($title) ?></h1><?php if ($sub): ?><p><?= e($sub) ?></p><?php endif; ?>

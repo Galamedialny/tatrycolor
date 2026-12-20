@@ -6,7 +6,7 @@ return [
     'onas' => [
         'title' => 'O nás',
         'sub' => 'Predajňa farieb a lakov pod Tatrami od roku 2006',
-        'image' => '/assets/images/art/office01.jpg',
+        'image' => '/assets/images/art/predajna-farby.jpg',
         'body' => '
 <h2>Tatry Color – farby, laky Poprad</h2>
 <p>Spoločnosť <strong>Tatry Color s.r.o.</strong> bola založená v roku 2006 a patríme medzi najväčších predajcov farieb a lakov v podtatranskom regióne. Venujeme sa predaju kompletného sortimentu farieb a lakov, maliarskych potrieb, autolakov, pracovných odevov a drogérie.</p>
@@ -16,12 +16,12 @@ return [
 <ul><li><strong>Kvalitné služby</strong> – aj preto sme najsilnejšia prevádzka v Poprade.</li><li><strong>Profesionálny prístup</strong> – zanietený tím ľudí, ktorí sú tu pre vás.</li><li><strong>Spokojný zákazník</strong> – nás stále odporučí.</li></ul>
 <p>Vďaka dlhoročnému pôsobeniu pod Tatrami sme vybudovali veľké centrum FARBY LAKY POPRAD. Neváhajte nás kontaktovať.</p>
 <div class="people"><div><b>Juraj Valigurský</b>konateľ<br><a href="tel:+421917346805">+421 917 346 805</a></div><div><b>Igor Valigurský</b>konateľ<br><a href="tel:+421948178228">+421 948 178 228</a></div></div>',
-        'gallery' => ['art' => '~^office0\d~'],
+        'gallery' => ['art' => '~^(fasada|predajna-(farby|odevy)|office02)\.jpg$~'],
     ],
     'kontakt' => [
         'title' => 'Kontakt',
         'sub' => 'Navštívte nás na Hraničnej ulici v Poprade',
-        'image' => '/assets/images/art/office02.jpg',
+        'image' => '/assets/images/art/fasada.jpg',
         'body' => '
 <h2>Tatry Color s.r.o.</h2>
 <p>Hraničná 4715, 058 01 Poprad<br>IČO: 367 22 952<br>IČ DPH: SK2022303998</p>
@@ -33,13 +33,21 @@ return [
     ],
     'akcie' => [
         'title' => 'Akcie a zľavy',
-        'sub' => 'Aktuálny akciový leták Tatry Color',
-        'image' => '/assets/images/art/slider03.jpg',
+        'sub' => 'Zimná akcia Tatry Color – platí do 31. 12. 2026',
+        'image' => '/assets/images/art/predajna-farby-wide.jpg',
         'body' => '
-<h2>Zľavy v Tatry Colore – Zima 2026</h2>
-<p>Pozrite si aktuálne zľavy na farby, laky a príslušenstvo. Akcie platia do vypredania zásob. Akciové produkty nájdete aj v <a href="/katalog?akcia=1"><strong>katalógu pod filtrom Akcia</strong></a>.</p>
-<p><a class="btn btn-amber" href="/assets/images/pdf/zlavy.pdf" target="_blank">Stiahnuť leták (PDF)</a></p>
-<div class="pdfbox"><object data="/assets/images/pdf/zlavy.pdf" type="application/pdf"><p>PDF sa nepodarilo zobraziť. <a href="/assets/images/pdf/zlavy.pdf">Stiahnuť akciový leták</a></p></object></div>',
+<h2>Zima 2026 v Tatry Colore</h2>
+<p>Zimné zľavy na farby, omietky, penetrácie aj zimné pracovné odevy a obuv. <strong>Akcia platí do 31. 12. 2026</strong> alebo do vypredania zásob. Produkty kúpite v našej predajni na Hraničnej 4715 v Poprade. Akciové produkty nájdete aj v <a href="/katalog?akcia=1"><strong>katalógu pod filtrom Akcia</strong></a>.</p>
+<p><a class="btn btn-amber" href="/assets/images/pdf/zlavy.pdf?v=zima26" target="_blank">Stiahnuť leták (PDF)</a></p>
+<div class="akcie-plagaty">
+<a id="farby" href="/assets/images/akcie/zima2026/plagat-1.jpg" target="_blank"><img src="/assets/images/akcie/zima2026/plagat-1.jpg" alt="Zima plná farieb – akciový leták Tatry Color" width="1400" height="1983" loading="lazy"></a>
+<a id="odevy" href="/assets/images/akcie/zima2026/plagat-2.jpg" target="_blank"><img src="/assets/images/akcie/zima2026/plagat-2.jpg" alt="Zimná výbava za horúce ceny – akciový leták pracovných odevov" width="1400" height="1983" loading="lazy"></a>
+</div>
+<div class="akcie-list">
+<div><h3>Zima plná farieb</h3><table><tr><td>Dulux Acryl Matt – biela snehobiela interiérová farba 28 kg</td><td><s>72,90 €</s><b>61,90 €</b></td></tr><tr><td>Dulux Vinyl Matt – prémiová umývateľná interiérová farba 15 kg</td><td><s>84,50 €</s><b>71,90 €</b></td></tr><tr><td>Remal Protiplesňová interiérová farba 15 kg</td><td><s>57,50 €</s><b>48,90 €</b></td></tr><tr><td>Stemal stierka 30 kg</td><td><s>29,70 €</s><b>24,90 €</b></td></tr><tr><td>Het akrylátová omietka zrno 1,0 mm</td><td><s>61,70 €</s><b>51,90 €</b></td></tr><tr><td>Knauf Multi Finish – sadrová omietka 25 kg</td><td><s>32,50 €</s><b>26,90 €</b></td></tr><tr><td>Dulux EasyCare – umývateľná interiérová farba v 45 odtieňoch 2,5 l</td><td><s>28,70 €</s><b>23,90 €</b></td></tr><tr><td>Optimal penetrácia hĺbková koncentrát 5 l</td><td><s>27,90 €</s><b>23,70 €</b></td></tr><tr><td>Alkyton farba priamo na hrdzu 0,75 l</td><td><s>24,30 €</s><b>19,90 €</b></td></tr><tr><td>Premio Thermo 7 kg – termoizolačná farba na steny do interiéru</td><td><s>40,90 €</s><b>34,90 €</b></td></tr><tr><td>Esmal Naturo 15 kg – interiérová silikátová farba</td><td><s>60,90 €</s><b>51,90 €</b></td></tr><tr><td>Biozor Pento Total s rozprašovačom 1 l</td><td><s>12,15 €</s><b>9,90 €</b></td></tr><tr><td>Striekacia pištoľ Wagner W575</td><td><s>182,90 €</s><b>154,90 €</b></td></tr></table></div>
+<div><h3>Zimná výbava za horúce ceny</h3><table><tr><td>Zimná obuv Winter Snow</td><td><s>47,90 €</s><b>39,90 €</b></td></tr><tr><td>Zimná obuv Apatit Winter 02</td><td><s>26,00 €</s><b>21,90 €</b></td></tr><tr><td>Zimná obuv Topaz S3</td><td><s>31,50 €</s><b>25,90 €</b></td></tr><tr><td>Zimná bunda Mesa</td><td><s>36,90 €</s><b>30,90 €</b></td></tr><tr><td>Zimná reflexná bunda Oxford (2 farby)</td><td><s>43,10 €</s><b>36,50 €</b></td></tr><tr><td>Zimná bunda Vegas (3 farby)</td><td><s>57,90 €</s><b>48,90 €</b></td></tr><tr><td>Zateplená zimná bunda Baltimore (2 farby)</td><td><s>56,90 €</s><b>47,90 €</b></td></tr><tr><td>Zimné nohavice Trenton</td><td><s>43,10 €</s><b>36,50 €</b></td></tr><tr><td>Montérky do pása Orion (2 farby)</td><td><s>24,60 €</s><b>20,90 €</b></td></tr><tr><td>Zimné zateplené montérky na traky Luxy Jakub</td><td><s>32,10 €</s><b>26,90 €</b></td></tr><tr><td>Zimné zateplené nohavice do pása Sirius Nikolas</td><td><s>39,00 €</s><b>32,90 €</b></td></tr></table><p style="margin-top:16px">Celý sortiment pracovných odevov nájdete na <a href="https://www.pracovneodevypoprad.sk/" target="_blank" rel="noopener">pracovneodevypoprad.sk</a>.</p></div>
+</div>
+<p style="margin-top:20px"><small>Ceny sú s DPH. Prečiarknutá cena je cena pred akciou.</small></p>',
         'wide' => true,
     ],
     'faq' => [
@@ -86,7 +94,8 @@ return [
         'body' => '
 <h2>Prenájom Airless striekacej pištole Wagner</h2>
 <p>Pre stredné a veľké projekty vám požičiame profesionálne <strong>Airless striekacie zariadenie Wagner</strong>. Je vhodné na interiérové a fasádne farby, laky aj lazúry a výrazne skráti čas práce.</p>
-<p>Radi vám poradíme s nastavením, výberom trysky aj vhodnou farbou. Pre aktuálnu cenu a dostupnosť nás kontaktujte.</p>',
+<p>Radi vám poradíme s nastavením, výberom trysky aj vhodnou farbou. Pre aktuálnu cenu a dostupnosť nás kontaktujte.</p>
+<p><strong>Zimná akcia:</strong> striekaciu pištoľ <strong>Wagner W575</strong> si môžete aj kúpiť za <strong>154,90 €</strong> namiesto 182,90 € (do 31. 12. 2026). <a href="/akcie#farby">Pozrite si všetky akcie</a>.</p>',
         'gallery' => ['striekacia_pistol' => null],
         'catalog' => 'striekacie-zariadenia-a-doplnky',
     ],
@@ -117,9 +126,9 @@ return [
     'galeria' => [
         'title' => 'Galéria',
         'sub' => 'Fotografie produktov, realizácií a podujatí',
-        'image' => '/assets/images/art/slider01.jpg',
+        'image' => '/assets/images/art/fasada.jpg',
         'body' => '',
-        'gallery' => ['akcie' => null, 'art' => '~^(ev|ko|maliarske|zateplovacie|office|slider)~', 'interierove_farby' => null, 'fasadne' => null, 'laky' => null, 'lazury' => null, 'emaily' => null, 'riedidla' => null, 'pomocky' => null, 'drogeria' => null, 'striekacia_pistol' => null],
+        'gallery' => ['akcie' => null, 'art' => '~^(fasada|predajna-(farby|odevy)\.|ev|ko|maliarske|zateplovacie|office|slider)~', 'interierove_farby' => null, 'fasadne' => null, 'laky' => null, 'lazury' => null, 'emaily' => null, 'riedidla' => null, 'pomocky' => null, 'drogeria' => null, 'striekacia_pistol' => null],
         'wide' => true,
     ],
     'sluzby' => [

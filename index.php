@@ -28,11 +28,12 @@ try {
 }
 
 $slides = [
-    ['/assets/images/art/fasada.jpg', 'Farby • laky • Poprad', 'Všetko pre <em>farby a laky</em> pod jednou strechou', 'Interiérové a fasádne farby, laky, lazúry, autolaky, náradie a pracovné odevy. Odborne poradíme a odtieň namiešame na počkanie.', ['Do katalógu', '/katalog'], ['Kontakt', '/kontakt']],
-    ['/assets/images/art/slider03.jpg', 'Miešanie na počkanie', 'Až <em>14 000 odtieňov</em> DULUX a CAPAROL', 'Interiérové aj fasádne farby a omietky vám namiešame presne podľa vzorkovníka. Autolaky Lesonal miešame a plníme aj do sprejov.', ['Interiérové farby', '/katalog/interierove-farby'], ['Autolaky', '/katalog/autolaky-a-doplnky']],
+    ['/assets/images/art/fasada.jpg', 'Od roku 2006 • Poprad', 'Tatry Color – všetko pod jednou strechou <em>už 20 rokov!</em>', 'Miešacie centrum, farby a laky, pracovné odevy, prenájom plošín a lešenia, autolaky, dekoratívne omietky San Marco, drogéria, prenájom striekacieho zariadenia a maliarske práce.', ['Do katalógu', '/katalog'], ['Kontakt', '/kontakt']],
+    ['/assets/images/art/slider03.jpg', 'Miešanie na počkanie', 'Miešacie <em>centrum</em>', 'Miešame až 12 000 odtieňov farieb, fasádne farby, mozaikové omietky, polyuretánové farby, oleje a vosky, syntetické farby a dekoratívne omietky na počkanie.', ['Interiérové farby', '/katalog/interierove-farby'], ['Kontakt', '/kontakt']],
+    ['/assets/images/art/predajna-odevy-wide.jpg', 'Pracovné odevy • služby • San Marco', 'Pracovné odevy, služby a <em>San Marco</em>', 'Pracovné odevy od A po Z na poschodí, prenájom plošín a lešenia, prenájom striekacích zariadení a dekoratívne omietky SAN MARCO na počkanie + SHOWROOM.', ['Pracovné odevy', 'https://www.pracovneodevypoprad.sk/'], ['Naše služby', '/sluzby']],
 ];
 if (promo_active()) {
-    array_splice($slides, 1, 0, [
+    array_splice($slides, count($slides), 0, [
         ['/assets/images/akcie/zima2026/slide-1.jpg|/assets/images/akcie/zima2026/slide-1-m.jpg', 'Akcia do 31. 12. 2026', 'Zima plná <em>farieb</em>', 'Dulux, Remal, Stemal, Knauf, Het aj striekacia pištoľ Wagner za zimné ceny. Akcia platí do 31. 12. 2026.', ['Pozrieť akcie', '/akcie#farby'], ['Stiahnuť leták', '/assets/images/pdf/zlavy.pdf?v=zima26']],
         ['/assets/images/akcie/zima2026/slide-2.jpg|/assets/images/akcie/zima2026/slide-2-m.jpg', 'Pracovné odevy • akcia', 'Zimná výbava za <em>horúce ceny</em>', 'Zimné bundy, montérky a pracovná obuv CXS so zľavou. Akcia platí do 31. 12. 2026.', ['Pozrieť akcie', '/akcie#odevy'], ['Pracovné odevy', 'https://www.pracovneodevypoprad.sk/']],
     ]);
@@ -55,7 +56,7 @@ site_head('Tatry Color Poprad', 'Farby, laky, autolaky a miešanie farieb v Popr
 </section>
 
 <div class="container"><div class="usp">
-  <div><?= icon('drop') ?><span><b>14 000 odtieňov</b><small>miešanie farieb a autolakov na počkanie</small></span></div>
+  <div><?= icon('drop') ?><span><b>12 000 odtieňov</b><small>miešanie farieb a autolakov na počkanie</small></span></div>
   <div><?= icon('award') ?><span><b>Od roku 2006</b><small>najväčší predajca farieb pod Tatrami</small></span></div>
   <div><?= icon('chat') ?><span><b>Odborné poradenstvo</b><small>poradíme s výberom aj aplikáciou</small></span></div>
   <div><?= icon('truck') ?><span><b>Prenájom techniky</b><small>plošiny, lešenie, striekacie zariadenia</small></span></div>

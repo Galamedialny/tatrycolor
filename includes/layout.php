@@ -5,9 +5,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/analytics.php';
 
-const SITE_PHONE = '+421 917 346 805';
-const SITE_PHONE_TEL = '+421917346805';
-const SITE_WHATSAPP = '421917346805';
+const SITE_PHONE = '+421 910 666 632';
+const SITE_PHONE_TEL = '+421910666632';
+const SITE_WHATSAPP = '421910666632';
 const SITE_EMAIL = 'info@tatrycolor.com';
 const SITE_ADDRESS = 'Hraničná 4715, 058 01 Poprad';
 const SITE_HOURS = [

@@ -22,6 +22,28 @@ function promo_active(): bool
     return date('Y-m-d') <= PROMO_UNTIL;
 }
 const SITE_INSTAGRAM = 'https://www.instagram.com/tatrycolor_poprad/';
+// Otváracie hodiny počas sviatkov (lišta úplne hore nad menu). Obdobie sa zobrazí,
+// kým neskončí; po poslednom dni sa celá lišta sama skryje.
+const HOLIDAY_HOURS = [
+    ['2026-12-21', '2026-12-23', '21. – 23. 12.', '7:00 – 17:00'],
+    ['2026-12-24', '2026-12-27', '24. – 27. 12.', 'zatvorené'],
+    ['2026-12-28', '2026-12-30', '28. – 30. 12.', '8:00 – 14:00'],
+    ['2026-12-31', '2027-01-03', '31. 12. – 3. 1.', 'zatvorené'],
+    ['2027-01-04', '2027-01-06', '4. – 6. 1.', 'zatvorené (inventúra)'],
+    ['2027-01-07', '2027-01-07', 'od 7. 1. 2027', '7:00 – 17:00'],
+];
+function holiday_bar(): string
+{
+    $today = date('Y-m-d');
+    $items = '';
+    foreach (HOLIDAY_HOURS as [$from, $to, $label, $hours]) {
+        if ($today > $to) continue;
+        $cls = 'hb-i' . ($today >= $from ? ' now' : '') . (strpos($hours, 'zatvor') === 0 ? ' closed' : '');
+        $items .= '<li class="' . $cls . '"><b>' . $label . '</b> ' . $hours . '</li>';
+    }
+    if ($items === '') return '';
+    return '<div class="holiday-bar"><div class="container hb-in"><strong class="hb-t">🎄 Otváracie hodiny počas sviatkov</strong><ul>' . $items . '</ul></div></div>';
+}
 
 ob_start('tc_output_base_filter');
 
@@ -83,11 +105,12 @@ function site_head(string $title, string $description = '', string $canonical = 
 <link rel="icon" href="/assets/images/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/ico/favicon.png?v=2" sizes="32x32"><link rel="apple-touch-icon" href="/ico/apple-touch-icon.png?v=2"><meta name="theme-color" content="#22254a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=12">
+<link rel="stylesheet" href="/assets/css/site.css?v=13">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"PaintStore","name":"Tatry Color","image":"https://www.tatrycolor.com/assets/images/logo-current.jpg","address":{"@type":"PostalAddress","streetAddress":"Hraničná 4715","postalCode":"058 01","addressLocality":"Poprad","addressCountry":"SK"},"telephone":"<?= SITE_PHONE ?>","email":"<?= SITE_EMAIL ?>","url":"https://www.tatrycolor.com/"}</script>
 </head>
 <body class="<?= e($bodyClass) ?>">
 <?= tracking_body() ?>
+<?= holiday_bar() ?>
 <div class="topbar"><div class="container topbar-in">
   <div class="tb-social"><a href="<?= SITE_FACEBOOK ?>" target="_blank" rel="noopener" aria-label="Facebook"><?= icon('fb') ?></a><a href="<?= SITE_INSTAGRAM ?>" target="_blank" rel="noopener" aria-label="Instagram"><?= icon('ig') ?></a></div>
   <?php if (promo_active()): ?><a class="tb-promo" href="/akcie">❄ Zimné akcie do 31. 12. 2026 →</a><?php endif; ?>

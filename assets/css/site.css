@@ -14,6 +14,12 @@ h2{font-size:clamp(26px,3vw,36px);text-transform:uppercase;letter-spacing:.02em}
 .btn-line{border-color:var(--navy);color:var(--navy)}.btn-line:hover{background:var(--navy);color:#fff}
 
 /* top + header */
+.holiday-bar{background:#8e1b1b;color:#fff;font-size:13px;line-height:1.4}
+.hb-in{display:flex;align-items:center;gap:6px 18px;padding:8px 20px;flex-wrap:wrap;justify-content:center}
+.hb-t{color:var(--amber);white-space:nowrap}
+.holiday-bar ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center}
+.hb-i{white-space:nowrap;opacity:.9}.hb-i b{font-weight:700}.hb-i.closed{color:#ffd2d2}
+.hb-i.now{opacity:1;background:rgba(255,255,255,.14);border-radius:20px;padding:0 9px}
 .topbar{background:var(--navy-d);color:#c9cbe0;font-size:13px}
 .topbar-in{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:16px}
 .tb-social{display:flex;gap:14px}.tb-promo{color:var(--amber);font-weight:700;white-space:nowrap}.tb-promo:hover{color:#fff}.tb-social a:hover,.tb-info a:hover{color:var(--amber)}
@@ -200,7 +206,7 @@ h2{font-size:clamp(26px,3vw,36px);text-transform:uppercase;letter-spacing:.02em}
 }
 @media(max-width:620px){
  .sec{padding:56px 0}.cats,.pgrid,.shop .pgrid{gap:12px}.pcard-body{padding:12px 8px}.pcard-name{font-size:13.5px}.pcard-img{padding:12px}
- .usp,.news{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.akcie-plagaty{grid-template-columns:1fr}.tb-promo{font-size:12px}.tb-social{display:none}.tb-info a{white-space:nowrap}.tb-info a:last-child{display:none}.h-cat{display:none}
+ .usp,.news{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.akcie-plagaty{grid-template-columns:1fr}.tb-promo{font-size:12px}.holiday-bar{font-size:12px}.hb-in{padding:7px 12px}.tb-social{display:none}.tb-info a{white-space:nowrap}.tb-info a:last-child{display:none}.h-cat{display:none}
  .hero{min-height:480px}.slide-txt p{font-size:16px}.hero-arr{display:none}.people{grid-template-columns:1fr}.wa-float span{display:none}.wa-float{padding:14px}
  .sec-head{flex-direction:column;align-items:flex-start}.logo img{height:48px}
 }

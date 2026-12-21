@@ -86,7 +86,7 @@ h2{font-size:clamp(26px,3vw,36px);text-transform:uppercase;letter-spacing:.02em}
 .promo-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,36,71,.1),rgba(32,36,71,.9))}
 .promo-card>div{position:relative}.promo-card h3{color:#fff;font-size:28px;text-transform:uppercase}.promo-card p{margin:0 0 16px;color:#e6e8f3}
 .promo-card .tag{position:absolute;top:28px;left:34px;z-index:1;background:var(--amber);color:var(--navy);font:800 12px Roboto,sans-serif;padding:6px 14px;border-radius:99px;text-transform:uppercase;letter-spacing:.08em}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;text-align:center}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;text-align:center}
 .svc img{width:190px;height:190px;border-radius:50%;object-fit:cover;margin:0 auto 20px;border:6px solid var(--amber);box-shadow:var(--sh)}
 .svc h3{font-size:21px;text-transform:uppercase}.svc p{color:var(--muted);margin:0 0 14px}
 .svc a.more{font-weight:700;color:var(--navy);border-bottom:2px solid var(--amber)}

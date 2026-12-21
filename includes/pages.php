@@ -99,6 +99,19 @@ return [
         'gallery' => ['striekacia_pistol' => null],
         'catalog' => 'striekacie-zariadenia-a-doplnky',
     ],
+    'reklamna_potlac' => [
+        'title' => 'Reklamná potlač odevov',
+        'sub' => 'Logo vašej firmy na pracovných odevoch a reklamné polepy',
+        'image' => '/assets/images/potlac/potlac3.jpg',
+        'body' => '
+<h2>Reklamná potlač na pracovné odevy</h2>
+<p>Chcete, aby vaši zamestnanci reprezentovali firmu? Na <strong>pracovné odevy z nášho sortimentu</strong> vám zabezpečíme potlač s logom vašej firmy. Mikiny, bundy, tričká, vesty aj montérky – logo na hrudi, chrbte či rukáve, v plných farbách.</p>
+<ul><li>potlač loga a nápisov na pracovné a reklamné odevy</li><li>jednotné oblečenie pre celý tím alebo firmu</li><li>výber odevov priamo v našej predajni – vyskúšate si veľkosť aj strih</li><li>pomoc s prípravou grafiky loga</li></ul>
+<h3>Reklamné polepy pre firmy</h3>
+<p>Okrem potlače odevov zabezpečujeme aj <strong>reklamné polepy pre firmy</strong> na produkty z nášho sortimentu. Svoju značku tak budete mať všade, kde pracujete.</p>
+<p>Prineste nám logo alebo nás kontaktujte a pripravíme vám cenovú ponuku.</p>',
+        'gallery' => ['potlac' => null],
+    ],
     'eventy' => [
         'title' => 'Eventy',
         'sub' => 'Predvádzacie akcie a podujatia v Tatry Colore',
@@ -128,7 +141,7 @@ return [
         'sub' => 'Fotografie produktov, realizácií a podujatí',
         'image' => '/assets/images/art/fasada.jpg',
         'body' => '',
-        'gallery' => ['akcie' => null, 'art' => '~^(fasada|predajna-(farby|odevy)\.|ev|ko|maliarske|zateplovacie|office|slider)~', 'interierove_farby' => null, 'fasadne' => null, 'laky' => null, 'lazury' => null, 'emaily' => null, 'riedidla' => null, 'pomocky' => null, 'drogeria' => null, 'striekacia_pistol' => null],
+        'gallery' => ['akcie' => null, 'art' => '~^(fasada|predajna-(farby|odevy)\.|ev|ko|maliarske|zateplovacie|office|slider)~', 'interierove_farby' => null, 'fasadne' => null, 'laky' => null, 'lazury' => null, 'emaily' => null, 'riedidla' => null, 'pomocky' => null, 'drogeria' => null, 'striekacia_pistol' => null, 'potlac' => null],
         'wide' => true,
     ],
     'sluzby' => [
@@ -141,6 +154,7 @@ return [
 <li><a href="/maliarske_prace"><strong>Maliarske práce</strong></a> – maľovanie a striekanie AIRLESS interiérov, fasád a striech.</li>
 <li><a href="/zateplovacie_prace"><strong>Zatepľovacie systémy</strong></a> – realizácia zateplenia a fasád.</li>
 <li><a href="/striekaca_pistol"><strong>Prenájom striekacej pištole</strong></a> – Airless zariadenie Wagner.</li>
+<li><a href="/reklamna_potlac"><strong>Reklamná potlač odevov</strong></a> – logo firmy na pracovných odevoch a reklamné polepy.</li>
 <li><a href="https://www.plosinypopradtatry.sk/" target="_blank" rel="noopener"><strong>Prenájom plošín</strong></a> – od 100 € / deň.</li>
 <li><a href="https://www.leseniepoprad.sk/" target="_blank" rel="noopener"><strong>Prenájom lešenia</strong></a> – od 0,10 € / deň.</li>
 <li><strong>Miešanie farieb a autolakov</strong> – tisíce odtieňov DULUX, CAPAROL aj autolaky Lesonal na počkanie, plnenie do sprejov.</li>

@@ -94,6 +94,7 @@ site_head('Tatry Color Poprad', 'Farby, laky, autolaky a miešanie farieb v Popr
     <div class="svc"><img src="/assets/images/art/maliarske2.jpg" alt="Maliarske práce" loading="lazy"><h3>Maliarske práce</h3><p>Maľovanie a striekanie AIRLESS – novostavby, domy, byty aj haly.</p><a class="more" href="/maliarske_prace">Viac informácií</a></div>
     <div class="svc"><img src="/assets/images/art/zateplovacie2.jpg" alt="Zatepľovacie systémy" loading="lazy"><h3>Zatepľovacie systémy</h3><p>Zateplenie a fasády s materiálmi JUB, Mapei, Cemix a Baumit.</p><a class="more" href="/zateplovacie_prace">Viac informácií</a></div>
     <div class="svc"><img src="/assets/images/striekacia_pistol/pistol2.jpg" alt="Prenájom techniky" loading="lazy"><h3>Prenájom techniky</h3><p>Plošiny od 100 € / deň, lešenie od 0,10 € / deň a Airless striekacie zariadenie Wagner.</p><a class="more" href="/sluzby">Viac informácií</a></div>
+    <div class="svc"><img src="/assets/images/potlac/potlac2.jpg" alt="Reklamná potlač odevov" loading="lazy"><h3>Reklamná potlač odevov</h3><p>Logo vašej firmy na pracovných odevoch a reklamné polepy pre firmy.</p><a class="more" href="/reklamna_potlac">Viac informácií</a></div>
   </div>
 </div></section>
 

@@ -5,16 +5,45 @@ declare(strict_types=1);
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/analytics.php';
 
-const SITE_PHONE = '+421 917 346 805';
-const SITE_PHONE_TEL = '+421917346805';
-const SITE_WHATSAPP = '421917346805';
+const SITE_PHONE = '+421 910 666 632';
+const SITE_PHONE_TEL = '+421910666632';
+const SITE_WHATSAPP = '421910666632';
 const SITE_EMAIL = 'info@tatrycolor.com';
 const SITE_ADDRESS = 'Hraničná 4715, 058 01 Poprad';
 const SITE_HOURS = [
     ['Otváracie hodiny', 'Po – Pi 7:00 – 17:00', 'So 8:00 – 12:00'],
 ];
 const SITE_FACEBOOK = 'https://www.facebook.com/pracovneodevypp';
+// Aktuálna zimná akcia (plagáty v assets/images/akcie/zima2026). Po tomto dni sa
+// akciové bannery na úvodnej stránke a lišta v hlavičke samé skryjú.
+const PROMO_UNTIL = '2026-12-31';
+function promo_active(): bool
+{
+    return date('Y-m-d') <= PROMO_UNTIL;
+}
 const SITE_INSTAGRAM = 'https://www.instagram.com/tatrycolor_poprad/';
+// Otváracie hodiny počas sviatkov (lišta úplne hore nad menu). Obdobie sa zobrazí,
+// kým neskončí; po poslednom dni sa celá lišta sama skryje.
+const HOLIDAY_HOURS = [
+    ['2026-12-21', '2026-12-23', '21. – 23. 12.', '7:00 – 17:00'],
+    ['2026-12-24', '2026-12-27', '24. – 27. 12.', 'zatvorené'],
+    ['2026-12-28', '2026-12-30', '28. – 30. 12.', '8:00 – 14:00'],
+    ['2026-12-31', '2027-01-03', '31. 12. – 3. 1.', 'zatvorené'],
+    ['2027-01-04', '2027-01-06', '4. – 6. 1.', 'zatvorené (inventúra)'],
+    ['2027-01-07', '2027-01-07', 'od 7. 1. 2027', '7:00 – 17:00'],
+];
+function holiday_bar(): string
+{
+    $today = date('Y-m-d');
+    $items = '';
+    foreach (HOLIDAY_HOURS as [$from, $to, $label, $hours]) {
+        if ($today > $to) continue;
+        $cls = 'hb-i' . ($today >= $from ? ' now' : '') . (strpos($hours, 'zatvor') === 0 ? ' closed' : '');
+        $items .= '<li class="' . $cls . '"><b>' . $label . '</b> ' . $hours . '</li>';
+    }
+    if ($items === '') return '';
+    return '<div class="holiday-bar"><div class="container hb-in"><strong class="hb-t">🎄 Otváracie hodiny počas sviatkov</strong><ul>' . $items . '</ul></div></div>';
+}
 
 ob_start('tc_output_base_filter');
 
@@ -76,13 +105,15 @@ function site_head(string $title, string $description = '', string $canonical = 
 <link rel="icon" href="/assets/images/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/ico/favicon.png?v=2" sizes="32x32"><link rel="apple-touch-icon" href="/ico/apple-touch-icon.png?v=2"><meta name="theme-color" content="#22254a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=11">
+<link rel="stylesheet" href="/assets/css/site.css?v=14">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"PaintStore","name":"Tatry Color","image":"https://www.tatrycolor.com/assets/images/logo-current.jpg","address":{"@type":"PostalAddress","streetAddress":"Hraničná 4715","postalCode":"058 01","addressLocality":"Poprad","addressCountry":"SK"},"telephone":"<?= SITE_PHONE ?>","email":"<?= SITE_EMAIL ?>","url":"https://www.tatrycolor.com/"}</script>
 </head>
 <body class="<?= e($bodyClass) ?>">
 <?= tracking_body() ?>
+<?= holiday_bar() ?>
 <div class="topbar"><div class="container topbar-in">
   <div class="tb-social"><a href="<?= SITE_FACEBOOK ?>" target="_blank" rel="noopener" aria-label="Facebook"><?= icon('fb') ?></a><a href="<?= SITE_INSTAGRAM ?>" target="_blank" rel="noopener" aria-label="Instagram"><?= icon('ig') ?></a></div>
+  <?php if (promo_active()): ?><a class="tb-promo" href="/akcie">❄ Zimné akcie do 31. 12. 2026 →</a><?php endif; ?>
   <div class="tb-info"><span><?= icon('pin') ?> <?= SITE_ADDRESS ?></span><a href="tel:<?= SITE_PHONE_TEL ?>"><?= icon('phone') ?> <?= SITE_PHONE ?></a><a href="mailto:<?= SITE_EMAIL ?>"><?= icon('mail') ?> <?= SITE_EMAIL ?></a></div>
 </div></div>
 <header class="header">
@@ -116,7 +147,7 @@ function site_head(string $title, string $description = '', string $canonical = 
 <?php
 }
 
-function page_banner(string $title, array $crumbs = [], string $image = '/assets/images/art/slider01.jpg', string $sub = ''): void
+function page_banner(string $title, array $crumbs = [], string $image = '/assets/images/art/fasada.jpg', string $sub = ''): void
 {
     ?><section class="banner" style="background-image:linear-gradient(rgba(20,23,52,.72),rgba(20,23,52,.72)),url('<?= e($image) ?>')">
   <div class="container"><h1><?= e($title) ?></h1><?php if ($sub): ?><p><?= e($sub) ?></p><?php endif; ?>

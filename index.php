@@ -28,16 +28,22 @@ try {
 }
 
 $slides = [
-    ['/assets/images/art/slider01.jpg', 'Farby • laky • Poprad', 'Všetko pre <em>farby a laky</em> pod jednou strechou', 'Interiérové a fasádne farby, laky, lazúry, autolaky, náradie a pracovné odevy. Odborne poradíme a odtieň namiešame na počkanie.', ['Do katalógu', '/katalog'], ['Kontakt', '/kontakt']],
-    ['/assets/images/art/slider03.jpg', 'Miešanie na počkanie', 'Až <em>14 000 odtieňov</em> DULUX a CAPAROL', 'Interiérové aj fasádne farby a omietky vám namiešame presne podľa vzorkovníka. Autolaky Lesonal miešame a plníme aj do sprejov.', ['Interiérové farby', '/katalog/interierove-farby'], ['Autolaky', '/katalog/autolaky-a-doplnky']],
-    ['/assets/images/art/slider05.jpg', 'Zľavy Zima 2026', 'Aktuálne <em>akcie a zľavy</em>', 'Pozrite si zimný akciový leták a produkty v akcii priamo v katalógu.', ['Pozrieť akcie', '/akcie'], ['Prenájom plošín', 'https://www.plosinypopradtatry.sk/']],
+    ['/assets/images/art/fasada.jpg', 'Od roku 2006 • Poprad', 'Tatry Color – všetko pod jednou strechou <em>už 20 rokov!</em>', 'Miešacie centrum, farby a laky, pracovné odevy, prenájom plošín a lešenia, autolaky, dekoratívne omietky San Marco, drogéria, prenájom striekacieho zariadenia a maliarske práce.', ['Do katalógu', '/katalog'], ['Kontakt', '/kontakt']],
+    ['/assets/images/art/slider03.jpg', 'Miešanie na počkanie', 'Miešacie <em>centrum</em>', 'Miešame až 12 000 odtieňov farieb, fasádne farby, mozaikové omietky, polyuretánové farby, oleje a vosky, syntetické farby a dekoratívne omietky na počkanie.', ['Interiérové farby', '/katalog/interierove-farby'], ['Kontakt', '/kontakt']],
+    ['/assets/images/art/predajna-odevy-wide.jpg', 'Pracovné odevy • služby • San Marco', 'Pracovné odevy, služby a <em>San Marco</em>', 'Pracovné odevy od A po Z na poschodí, prenájom plošín a lešenia, prenájom striekacích zariadení a dekoratívne omietky SAN MARCO na počkanie + SHOWROOM.', ['Pracovné odevy', 'https://www.pracovneodevypoprad.sk/'], ['Naše služby', '/sluzby']],
 ];
+if (promo_active()) {
+    array_splice($slides, count($slides), 0, [
+        ['/assets/images/akcie/zima2026/slide-1.jpg|/assets/images/akcie/zima2026/slide-1-m.jpg', 'Akcia do 31. 12. 2026', 'Zima plná <em>farieb</em>', 'Dulux, Remal, Stemal, Knauf, Het aj striekacia pištoľ Wagner za zimné ceny. Akcia platí do 31. 12. 2026.', ['Pozrieť akcie', '/akcie#farby'], ['Stiahnuť leták', '/assets/images/pdf/zlavy.pdf?v=zima26']],
+        ['/assets/images/akcie/zima2026/slide-2.jpg|/assets/images/akcie/zima2026/slide-2-m.jpg', 'Pracovné odevy • akcia', 'Zimná výbava za <em>horúce ceny</em>', 'Zimné bundy, montérky a pracovná obuv CXS so zľavou. Akcia platí do 31. 12. 2026.', ['Pozrieť akcie', '/akcie#odevy'], ['Pracovné odevy', 'https://www.pracovneodevypoprad.sk/']],
+    ]);
+}
 
 site_head('Tatry Color Poprad', 'Farby, laky, autolaky a miešanie farieb v Poprade. Katalóg viac ako 1500 produktov – farby, náradie, stavebná chémia a pracovné odevy.', '/', 'home');
 ?>
 <section class="hero" aria-label="Novinky">
-  <?php foreach ($slides as $i => $s): ?>
-  <div class="slide<?= $i === 0 ? ' on' : '' ?>" style="background-image:url('<?= e($s[0]) ?>')"><div class="container"><div class="slide-txt">
+  <?php foreach ($slides as $i => $s): [$bg, $bgM] = array_pad(explode('|', $s[0]), 2, ''); ?>
+  <div class="slide<?= $i === 0 ? ' on' : '' ?>" style="background-image:url('<?= e($bg) ?>')<?= $bgM ? ";--bg-m:url('" . e($bgM) . "')" : '' ?>"><div class="container"><div class="slide-txt">
     <span class="kick"><?= e($s[1]) ?></span>
     <?= $i === 0 ? '<h1>' . $s[2] . '</h1>' : '<h2>' . $s[2] . '</h2>' ?>
     <p><?= e($s[3]) ?></p>
@@ -50,7 +56,7 @@ site_head('Tatry Color Poprad', 'Farby, laky, autolaky a miešanie farieb v Popr
 </section>
 
 <div class="container"><div class="usp">
-  <div><?= icon('drop') ?><span><b>14 000 odtieňov</b><small>miešanie farieb a autolakov na počkanie</small></span></div>
+  <div><?= icon('drop') ?><span><b>12 000 odtieňov</b><small>miešanie farieb a autolakov na počkanie</small></span></div>
   <div><?= icon('award') ?><span><b>Od roku 2006</b><small>najväčší predajca farieb pod Tatrami</small></span></div>
   <div><?= icon('chat') ?><span><b>Odborné poradenstvo</b><small>poradíme s výberom aj aplikáciou</small></span></div>
   <div><?= icon('truck') ?><span><b>Prenájom techniky</b><small>plošiny, lešenie, striekacie zariadenia</small></span></div>
@@ -76,8 +82,9 @@ site_head('Tatry Color Poprad', 'Farby, laky, autolaky a miešanie farieb v Popr
 </div></section>
 <?php endif; ?>
 
-<section class="sec"><div class="container promo">
-  <a class="promo-card" href="/akcie" style="background-image:url('/assets/images/akcie/a1.jpg')"><span class="tag">Zima 2026</span><div><h3>Zľavy v Tatry Colore</h3><p>Aktuálny akciový leták na farby, laky a príslušenstvo.</p><span class="btn btn-amber">Pozrieť akcie</span></div></a>
+<section class="sec"><div class="container promo promo-3">
+  <a class="promo-card" href="/akcie#farby" style="background-image:url('/assets/images/art/predajna-farby.jpg')"><span class="tag">Zima 2026</span><div><h3>Zima plná farieb</h3><p>Interiérové farby, omietky a penetrácie v akcii do 31. 12. 2026.</p><span class="btn btn-amber">Pozrieť akcie</span></div></a>
+  <a class="promo-card" href="/akcie#odevy" style="background-image:url('/assets/images/art/predajna-odevy.jpg')"><span class="tag">Zima 2026</span><div><h3>Zimná výbava</h3><p>Zimné bundy, montérky a obuv za horúce ceny do 31. 12. 2026.</p><span class="btn btn-amber">Pozrieť akcie</span></div></a>
   <a class="promo-card" href="https://www.facebook.com/sanmarcopoprad" target="_blank" rel="noopener" style="background-image:url('/assets/images/art/slider06.jpg')"><span class="tag">Novinka</span><div><h3>Showroom San Marco</h3><p>Otvorili sme nový showroom dekoratívnych omietok San Marco v Poprade.</p><span class="btn btn-amber">Viac na Facebooku</span></div></a>
 </div></section>
 
@@ -103,13 +110,13 @@ site_head('Tatry Color Poprad', 'Farby, laky, autolaky a miešanie farieb v Popr
     <a href="/katalog/natery-na-kov"><?= icon('drop') ?><b>Polyuretánové farby 2v1</b><span>Miešame polyuretánové farby (základ aj vrch) na počkanie.</span></a>
     <a href="https://www.plosinypopradtatry.sk/" target="_blank" rel="noopener"><?= icon('truck') ?><b>Prenájom plošín</b><span>Pracovné plošiny od 100 € / deň vrátane zaškolenia.</span></a>
     <a href="https://www.leseniepoprad.sk/" target="_blank" rel="noopener"><?= icon('grid') ?><b>Prenájom lešenia</b><span>Lešenie od 0,10 € / deň pre menšie aj veľké stavby.</span></a>
-    <a href="https://www.pracovneodevypoprad.sk/" target="_blank" rel="noopener"><?= icon('tag') ?><b>Pracovné odevy</b><span>Rukavice, obuv, prilby, reflexné a ochranné odevy.</span></a>
+    <a href="https://www.pracovneodevypoprad.sk/" target="_blank" rel="noopener"><?= icon('tag') ?><b>Pracovné odevy</b><span>Zimné bundy, montérky, obuv, rukavice a ochranné pomôcky.</span></a>
   </div>
 </div></section>
 
 <section class="sec soft"><div class="container">
   <div class="sec-head center"><h2>Naši partneri</h2><p>Poskytujeme tie najkvalitnejšie produkty od najlepších značiek na svete.</p></div>
-  <div class="brands"><div><img src="/assets/images/art/work03.jpg" alt="Dulux" title="Dulux" loading="lazy"></div><div><img src="/assets/images/art/work07.jpg" alt="Caparol" title="Caparol" loading="lazy"></div><div><img src="/assets/images/art/workx.jpg" alt="Xyladecor" title="Xyladecor" loading="lazy"></div><div><img src="/assets/images/art/work09.jpg" alt="Osmo" title="Osmo" loading="lazy"></div><div><img src="/assets/images/art/g1.jpg" alt="Graco" title="Graco" loading="lazy"></div><div><img src="/assets/images/art/g2.jpg" alt="Luxol" title="Luxol" loading="lazy"></div><div><img src="/assets/images/art/work10.jpg" alt="Hammerite" title="Hammerite" loading="lazy"></div><div><img src="/assets/images/art/work221.jpg" alt="Kana" title="Kana" loading="lazy"></div><div><img src="/assets/images/art/work222.jpg" alt="San Marco" title="San Marco" loading="lazy"></div><div><img src="/assets/images/art/work13.jpg" alt="Soudal" title="Soudal" loading="lazy"></div></div>
+  <div class="brands"><div><img src="/assets/images/art/work03.jpg" alt="Dulux" title="Dulux" loading="lazy"></div><div><img src="/assets/images/art/work07.jpg" alt="Caparol" title="Caparol" loading="lazy"></div><div><img src="/assets/images/art/workx.jpg" alt="Xyladecor" title="Xyladecor" loading="lazy"></div><div><img src="/assets/images/art/work09.jpg" alt="Osmo" title="Osmo" loading="lazy"></div><div><img src="/assets/images/art/g1.jpg" alt="Graco" title="Graco" loading="lazy"></div><div><img src="/assets/images/art/g2.jpg" alt="Luxol" title="Luxol" loading="lazy"></div><div><img src="/assets/images/art/work10.jpg" alt="Hammerite" title="Hammerite" loading="lazy"></div><div><img src="/assets/images/art/work221.jpg" alt="Kana" title="Kana" loading="lazy"></div><div><img src="/assets/images/art/work222.jpg" alt="San Marco" title="San Marco" loading="lazy"></div><div><img src="/assets/images/art/work13.jpg" alt="Soudal" title="Soudal" loading="lazy"></div><div><img src="/assets/images/art/brand-alkyton.jpg?v=3" alt="Alkyton" title="Alkyton" loading="lazy"></div><div><img src="/assets/images/art/brand-chemolak.jpg?v=3" alt="Chemolak" title="Chemolak" loading="lazy"></div><div><img src="/assets/images/art/brand-eksil.jpg?v=3" alt="Eksil" title="Eksil" loading="lazy"></div><div><img src="/assets/images/art/brand-wagner.jpg?v=3" alt="Wagner Professionals" title="Wagner Professionals" loading="lazy"></div></div>
   <div class="sec-head center partners-head"><h3>Spolupracujeme</h3></div>
   <div class="brands partners"><a href="https://www.plosinypopradtatry.sk/" target="_blank" rel="noopener"><img src="/assets/images/partneri/p1.jpg" alt="Plošiny Poprad Tatry" title="Plošiny Poprad Tatry" loading="lazy"></a><a href="https://www.leseniepoprad.sk/" target="_blank" rel="noopener"><img src="/assets/images/partneri/p2.jpg" alt="Lešenie Poprad" title="Lešenie Poprad" loading="lazy"></a><a href="https://www.pracovneodevypoprad.sk/" target="_blank" rel="noopener"><img src="/assets/images/partneri/p3.jpg" alt="Pracovné odevy Poprad" title="Pracovné odevy Poprad" loading="lazy"></a><a href="https://www.galamedia.sk/" target="_blank" rel="noopener"><img src="/assets/images/partneri/p4.jpg" alt="Galamedia – reklamná agentúra" title="Galamedia – reklamná agentúra" loading="lazy"></a></div>
 </div></section>

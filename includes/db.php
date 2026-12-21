@@ -255,7 +255,26 @@ function category_tree(): array
         $top['total'] = $totals[(int)$top['id']] ?? 0;
         $tree[] = $top;
     }
+    // Poradie podľa klienta: najprv farby, laky, omietky a nátery, potom ostatný sortiment
+    // (riedidlá, náradie, chémia…) a nakoniec pracovné odevy. V rámci skupiny platí poradie z adminu.
+    $rank = [];
+    foreach ($tree as $i => $t) {
+        $rank[$i] = category_group((string)$t['name']) * 100000 + $i;
+    }
+    array_multisort($rank, $tree);
     return $tree;
+}
+
+function category_group(string $name): int
+{
+    $n = mb_strtolower($name, 'UTF-8');
+    if (preg_match('~pracovn|odev|obuv|rukavic|čiap|bund|nohavic|trič|reflexn|mikin|montér|vest|ochrann~u', $n)) {
+        return 2;
+    }
+    if (preg_match('~farb|lak|omietk|náter|lazúr|email|penetr|tmel|stierk|mozaik|dekorat~u', $n)) {
+        return 0;
+    }
+    return 1;
 }
 
 function product_images(int $productId): array

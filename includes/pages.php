@@ -112,6 +112,23 @@ return [
 <p>Prineste nám logo alebo nás kontaktujte a pripravíme vám cenovú ponuku.</p>',
         'gallery' => ['potlac' => null],
     ],
+    'color_majster' => [
+        'title' => 'Color Majster',
+        'sub' => 'Vernostný program pre majstrov na druhý polrok 2026',
+        'image' => '/assets/images/art/predajna-farby-wide.jpg',
+        'body' => '
+<h2>Vernostný program Color Majster</h2>
+<p>Nakupujete u nás pravidelne? Za nákupy v Tatry Colore zbierate <strong>body</strong> a za ne získate hodnotné odmeny. Vernostný program <strong>Color Majster</strong> platí <strong>na druhý polrok 2026</strong>. Čím viac bodov nazbierate, tým lepšiu odmenu si vyberiete.</p>
+<div class="cm-tiers">
+<div class="cm-tier cm-top"><b>10 000 bodov</b><p>1,5 % spätný bonus z obratu<br>+ poukážka Tesco v hodnote 100 €</p></div>
+<div class="cm-tier"><b>7 000 bodov</b><p>Víkendový wellness pobyt pre 1 osobu</p></div>
+<div class="cm-tier"><b>5 000 bodov</b><p>Poukážka Tatry Color v hodnote 100 €<br>+ 2× skipass Skiresort Telgárt</p></div>
+<div class="cm-tier"><b>3 000 bodov</b><p>Hybridná bunda Tatry Color<br>+ striekacia pištoľ Extol</p></div>
+<div class="cm-tier"><b>1 000 bodov</b><p>Montérky Tatry Color<br>+ tričko Tatry Color</p></div>
+</div>
+<p>O tom, ako sa do programu zapojiť a koľko bodov máte nazbieraných, sa informujte priamo v našej predajni na Hraničnej 4715 v Poprade, telefonicky alebo e-mailom.</p>
+<p><a class="cm-poster" href="/assets/images/color_majster/plagat-2026-h2.jpg" target="_blank"><img src="/assets/images/color_majster/plagat-2026-h2.jpg" alt="Vernostný program Color Majster na druhý polrok 2026 – plagát s odmenami" width="640" height="853" loading="lazy"></a></p>',
+    ],
     'eventy' => [
         'title' => 'Eventy',
         'sub' => 'Predvádzacie akcie a podujatia v Tatry Colore',

@@ -84,7 +84,7 @@ if ($finalPrice !== null) {
         </div>
       </div>
       <?php if ($plain !== ''): ?>
-        <div class="pd-desc prose"><h2>Popis produktu</h2><?= $p['description'] ?></div>
+        <div class="pd-desc prose"><h2>Popis produktu</h2><?= str_replace(['<table>', '</table>'], ['<div class="pd-table"><table>', '</table></div>'], (string)$p['description']) ?></div>
       <?php endif; ?>
     </div>
   </div>
